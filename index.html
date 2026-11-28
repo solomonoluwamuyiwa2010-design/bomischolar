@@ -18,11 +18,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="BomiScholar | Study Companion for 100 Level Medical Students">
 <meta property="og:description" content="Plan your timetable, track your reading and record your scores in one calm workspace.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="logo.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#F5F1EA;--surface:#FFFDF9;--ink:#2B2723;--muted:#6B635A;--line:#E6DFD3;--accent:#C4623F;--accent-ink:#9A4426;--sand:#EFE4D6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#1D1B18;--surface:#282521;--ink:#F0EBE2;--muted:#A39B8F;--line:#3A362F;--accent:#E07A57;--accent-ink:#F0A284;--sand:#322C26}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+[hidden]{display:none!important}button.btn{font:inherit;font-weight:600;cursor:pointer}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);padding-top:env(safe-area-inset-top,0);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0}
 a{color:var(--accent-ink)}a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -74,7 +74,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 <div>
 <h1>Study medicine with a plan you can actually follow.</h1>
 <p>BomiScholar is a study companion for medical students in 100 level. Keep your timetable, reading, exam plan and test scores in one calm workspace, so you always know what to study next.</p>
-<div class="cta"><a class="btn" href="app.html">Start studying</a><a class="btn line" href="#features">See what it does</a></div>
+<div class="cta"><a class="btn" href="app.html">Start studying</a><a class="btn line" href="#features">See what it does</a><button class="btn line" id="install" hidden>Install the app</button></div>
 </div>
 <div class="board" aria-label="Preview of the BomiScholar overview">
 <h3>Your overview</h3>
@@ -124,6 +124,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 <details><summary>Will my progress be lost if I clear my browser data?</summary><p>It can be. Use the export backup option in the Score Bank to keep a copy of your results.</p></details>
 <details><summary>Does it work on a phone?</summary><p>Yes. The site adjusts to phones, tablets and computers, and has a dark mode for night reading.</p></details>
 <details><summary>Are all topics final?</summary><p>Some practical-course and general-studies topics are provisional until the official course outlines are added. The app says so where it applies.</p></details>
+<details><summary>Can I install it on my phone?</summary><p>Yes. On Android, tap Install the app on this page, or open the Chrome menu and tap Install app. On iPhone, open this site in Safari, tap Share, then Add to Home Screen. It then opens like any other app.</p></details>
 <details><summary>How do I send feedback?</summary><p>Open the app and use the Feedback button in the menu.</p></details>
 </div></section>
 
@@ -144,5 +145,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 <span>&copy; 2026 BomiScholar. All rights reserved.</span>
 <span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="app.html">Open the app</a></span>
 </div></footer>
+<script>var dp,b=document.getElementById('install');addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false});b.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.hidden=true})};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>

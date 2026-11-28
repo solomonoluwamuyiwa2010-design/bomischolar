@@ -10,7 +10,7 @@
 </script>
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F5F1EA"><meta name="description" content="BomiScholar app: timetables, 50-day exam plan, course outline, study pages and score bank for 100 level medical students."><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>BomiScholar App | Medical Student Study Companion</title>
+<meta name="theme-color" content="#F5F1EA"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#C4623F"><meta name="description" content="BomiScholar app: timetables, 50-day exam plan, course outline, study pages and score bank for 100 level medical students."><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>BomiScholar App | Medical Student Study Companion</title>
 <style>
 :root{--bg:#F5F1EA;--surface:#FFFDF9;--ink:#2B2723;--muted:#7A7268;--line:#E6DFD3;--navy:#2B2723;--blue:#C4623F;--pale:#F6E8DF;--green:#5E7F5A;--amber:#B0802F;--red:#B5483F;--clay:#C4623F;--clay-ink:#9A4426;--sand:#EFE4D6;--shadow:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.05);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--r:18px}
 .dark{--bg:#1D1B18;--surface:#282521;--ink:#F0EBE2;--muted:#A39B8F;--line:#3A362F;--navy:#F0EBE2;--blue:#E07A57;--pale:#3A2E27;--clay:#E07A57;--clay-ink:#F0A284;--sand:#322C26;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.2)}
@@ -574,4 +574,5 @@ $('#chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)}
 $('#chat-log').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const s=SRC[b.dataset.s];quickStudy(s[0],s[1]);showView('study')}};
 $('#chat-form').onsubmit=e=>{e.preventDefault();const i=$('#chat-input'),q=i.value.trim();if(q){i.value='';ask(q)}};
 hb();setTimeout(()=>{if(!acct()&&!localStorage.getItem('lumo_join_seen')&&data.profile.name){localStorage.setItem('lumo_join_seen','1');openJoin()}},6000);
-})()</script><script></script></body></html>
+})()</script><script></script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body></html>
