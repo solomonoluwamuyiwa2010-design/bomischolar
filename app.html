@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F1EA"><meta name="description" content="BomiScholar app: timetables, 50-day exam plan, course outline, study pages and score bank for 100 level medical students."><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>BomiScholar App | Medical Student Study Companion</title>
+<style>
+:root{--bg:#F5F1EA;--surface:#FFFDF9;--ink:#2B2723;--muted:#7A7268;--line:#E6DFD3;--navy:#2B2723;--blue:#C4623F;--pale:#F6E8DF;--green:#5E7F5A;--amber:#B0802F;--red:#B5483F;--clay:#C4623F;--clay-ink:#9A4426;--sand:#EFE4D6;--shadow:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.05);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--r:18px}
+.dark{--bg:#1D1B18;--surface:#282521;--ink:#F0EBE2;--muted:#A39B8F;--line:#3A362F;--navy:#F0EBE2;--blue:#E07A57;--pale:#3A2E27;--clay:#E07A57;--clay-ink:#F0A284;--sand:#322C26;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,.brand,.stat-value,.count-number{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.app-header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0)}
+.header-inner{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:1.5rem;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+.brand:before{content:"";width:32px;height:32px;border-radius:9px;align-self:center;background:url("logo.svg") center/100% no-repeat}
+.brand small{font:600 .66rem ui-sans-serif,system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:10px}.profile-name{font-weight:650;font-size:.88rem;text-align:right}.profile-level{font-size:.72rem;color:var(--muted);text-align:right}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--clay);color:#fff;font:600 1rem var(--serif)}
+.btn{border:1px solid transparent;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.84rem;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4}
+.btn-primary{background:var(--clay);color:#fff}.btn-primary:hover{background:var(--clay-ink)}
+.btn-soft{background:var(--pale);color:var(--clay-ink)}.btn-green{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.btn-line{background:transparent;border-color:var(--line);color:var(--ink)}.btn-line:hover{background:var(--sand)}
+.layout{max-width:1180px;margin:0 auto;padding:10px 24px 30px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px}
+.sidebar{align-self:start;position:sticky;top:84px;padding:4px 0}
+.nav-label{padding:6px 12px;font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.nav-btn{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:600;font-size:.9rem;margin:2px 0;min-height:42px}
+.nav-btn:hover{background:var(--sand);color:var(--ink)}.nav-btn.active{background:var(--ink);color:var(--bg)}
+.main{min-width:0}.view{display:none;animation:rise .35s ease}.view.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.welcome{background:var(--sand);color:var(--ink);padding:32px;border-radius:26px;margin-bottom:18px;position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;right:-50px;top:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--clay),transparent 70%);opacity:.5}
+.welcome h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;position:relative}.welcome p{margin:0;color:var(--muted);max-width:560px;position:relative}
+.eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--clay-ink);position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.stat-label{font-size:.72rem;color:var(--muted);font-weight:650;letter-spacing:.04em}.stat-value{font-size:2rem;margin-top:2px;line-height:1.2}.stat-note{font-size:.73rem;color:var(--muted);margin-top:3px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 12px}.section-head h2{margin:0;font-size:1.4rem}
+.muted{color:var(--muted)}.small{font-size:.8rem}
+.progress{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:var(--clay);border-radius:9px;transition:width .4s}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.course-card h3{font-size:1.05rem;margin:0}.course-card p{font-size:.8rem;color:var(--muted);margin:4px 0 12px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:.68rem;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--pale);color:var(--clay-ink)}
+.topic-list{display:grid;gap:8px}.topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.topic-row.read{background:color-mix(in srgb,var(--green) 10%,var(--surface));border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.topic-row strong{font-size:.9rem}.topic-meta{font-size:.72rem;color:var(--muted)}.topic-actions{display:flex;gap:7px;align-items:center;flex-shrink:0}.topic-actions button{font-size:.74rem;padding:7px 12px}
+.tag-read,.read-complete,.status{color:var(--green);font-weight:700;font-size:.75rem}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.field{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.field:focus{outline:3px solid color-mix(in srgb,var(--clay) 25%,transparent);border-color:var(--clay)}
+.lesson{padding:28px}.lesson h2{font-size:1.7rem;margin:0 0 4px}.lesson h3{font-size:1.15rem;margin:18px 0 7px}.lesson p,.lesson li{font-size:.94rem}
+.lesson .notice{padding:13px;background:color-mix(in srgb,var(--amber) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line));border-radius:12px;font-size:.84rem}
+.lesson .objective,.key-point{background:var(--pale);padding:14px;border-radius:12px;border-left:3px solid var(--clay)}.key-point{margin:8px 0;font-size:.9rem}
+.lesson-section{padding:15px 0;border-bottom:1px solid var(--line)}.lesson-section:last-child{border:0}.lesson-section h3{margin:0 0 8px}
+.lesson-callout{background:var(--sand);padding:12px;border-radius:12px;font-size:.84rem;color:var(--muted)}
+.reading-meter{position:sticky;top:66px;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:var(--shadow)}.reading-meter-top{display:flex;justify-content:space-between;gap:12px;font-size:.76rem;font-weight:700}
+.cbt-panel{margin-top:20px}.cbt-question{padding:16px;border:1px solid var(--line);border-radius:16px;margin:10px 0;background:var(--surface)}.cbt-question legend{font-weight:650;font-size:.92rem;padding:0 4px}
+.cbt-option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;margin-top:6px;background:var(--bg);font-size:.88rem;cursor:pointer;border:1px solid transparent}.cbt-option:hover{border-color:var(--clay)}.cbt-option input{margin-top:4px;accent-color:var(--clay)}
+.cbt-result{padding:16px;border-radius:14px;background:var(--pale);margin-top:14px}.cbt-review-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:.86rem}.cbt-correct{color:var(--green);font-weight:700}.cbt-wrong{color:var(--red);font-weight:700}.cbt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cbt-placeholder{padding:18px;border:1px dashed var(--line);border-radius:14px;background:var(--sand)}
+.schedule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.day-card h3{margin:0 0 9px;font-size:1.05rem}
+.slot{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:8px;font-size:.82rem}.slot time{color:var(--muted)}
+.plan-check{display:flex;gap:8px;align-items:center}.plan-check input{accent-color:var(--clay)}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:.84rem}.table th,.table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left}.table td{white-space:normal}.table th{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}.empty{padding:22px;text-align:center;color:var(--muted)}
+#exam-countdown-card{background:var(--ink)!important;color:var(--bg)!important;border:0!important;border-radius:24px}
+#exam-countdown-card .stat-label,#exam-countdown-card .stat-note,#exam-countdown-card label{color:color-mix(in srgb,var(--bg) 65%,transparent)!important}
+#exam-countdown-card .field{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent);color:var(--bg)}
+.countdown-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}
+.count-unit{background:color-mix(in srgb,var(--bg) 9%,transparent);border-radius:14px;padding:11px 4px;text-align:center}
+.count-number{font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.2;font-variant-numeric:tabular-nums;color:var(--bg)}
+.count-label{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-top:3px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(30,20,10,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.show{display:flex}
+.modal{width:min(430px,100%);background:var(--surface);padding:26px;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.3)}.modal h2{margin:0 0 5px}
+.form-row{margin:14px 0}.form-row label{display:block;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.footer{text-align:center;padding:22px;color:var(--muted);font-size:.74rem}
+/* home */
+.home-intro,.home-panel,.onboard{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);margin-bottom:16px}
+.home-intro h1,.home-panel h1,.onboard h1{font-size:2.2rem;line-height:1.15;margin:4px 0 8px}
+.onboard-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.onboard-row .field{flex:1;min-width:180px}
+.home-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.menu-tile{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.menu-tile:hover{transform:translateY(-3px);border-color:var(--clay)}.menu-tile strong{font:500 1.15rem var(--serif)}.menu-tile span:last-child{font-size:.8rem;color:var(--muted)}
+.menu-icon{width:42px;height:42px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:1.25rem;margin-bottom:6px}
+.course-chip-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.course-chip{padding:5px 12px;border-radius:99px;background:var(--sand);font-size:.74rem;font-weight:650}
+.quote-banner{font:italic 1.05rem/1.5 var(--serif);padding:16px 20px;margin:0 0 16px;border-left:3px solid var(--clay);background:var(--sand);border-radius:0 16px 16px 0}.quote-banner small{display:block;font:600 .72rem ui-sans-serif,system-ui;color:var(--muted);margin-top:4px;font-style:normal}
+.page-back{margin:4px 0 10px}
+@media(max-width:850px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0))}
+ .layout{grid-template-columns:1fr;padding:8px 16px 24px}.header-inner{padding:12px 16px}
+ .sidebar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0));top:auto;z-index:8;display:flex;overflow-x:auto;gap:2px;padding:6px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(40,25,10,.18);scrollbar-width:none}
+ .nav-label{display:none}.nav-btn{width:auto;white-space:nowrap;padding:10px 14px;border-radius:16px;margin:0}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile .btn,.profile-name,.profile-level,.brand small{display:none}.profile .btn#theme-button{display:inline-block}
+ .reading-meter{top:60px}}
+@media(max-width:560px){.course-grid,.schedule-grid{grid-template-columns:1fr}.welcome{padding:24px}.welcome h1,.home-intro h1,.onboard h1{font-size:1.7rem}.topic-row{flex-direction:column;align-items:flex-start}.topic-actions{width:100%;justify-content:flex-end}.slot{grid-template-columns:85px 1fr}.lesson{padding:20px}.countdown-grid{gap:5px}}
+
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-14px) scale(1.06)}}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.35}}
+@keyframes glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--clay) 16%,transparent)}}
+@keyframes shine{to{background-position:-200% 0}}
+.card,.topic-row,.menu-tile,.home-panel,.welcome,.quote-banner{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.welcome:after{animation:float 7s ease-in-out infinite}.brand:before{animation:glow 3.2s ease-in-out infinite}
+.menu-tile:hover .menu-icon{animation:wig .5s}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.95)}.nav-btn{transition:all .2s}.nav-btn:active{transform:scale(.96)}
+.progress span{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:200% 100%;animation:shine 2.4s linear infinite}
+.modal{animation:pop .32s cubic-bezier(.2,.9,.3,1.2)}
+.chat{display:flex;flex-direction:column;min-height:56vh}#chat-log{flex:1;max-height:52vh;overflow:auto;padding:4px}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;margin:8px 0;animation:pop .3s both;font-size:.92rem}.msg.me{margin-left:auto;background:var(--clay);color:#fff;border-bottom-right-radius:6px}.msg.bot{background:var(--sand);border-bottom-left-radius:6px}
+.msg ul{margin:6px 0;padding-left:18px}.msg li{margin:5px 0}.msg .pill{border:0;margin:4px 4px 0 0}.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin:0 2px;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+#chips{margin-top:10px}#chips button{font-size:.76rem;padding:6px 12px}
+.stars{display:flex;gap:6px;font-size:2rem}.stars button{border:0;background:none;filter:grayscale(1) opacity(.4);transition:.2s;padding:0}.stars button.on{filter:none;transform:scale(1.15)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:.84rem;z-index:60;animation:pop .3s both}
+@media(max-width:850px){.profile #join-btn{display:inline-block}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.home-menu>*:nth-child(2),.course-grid>*:nth-child(2),.stats>*:nth-child(2),.topic-list>*:nth-child(2){animation-delay:110ms}
+.home-menu>*:nth-child(3),.course-grid>*:nth-child(3),.stats>*:nth-child(3),.topic-list>*:nth-child(3){animation-delay:165ms}
+.home-menu>*:nth-child(4),.course-grid>*:nth-child(4),.stats>*:nth-child(4),.topic-list>*:nth-child(4){animation-delay:220ms}
+.home-menu>*:nth-child(5),.course-grid>*:nth-child(5),.stats>*:nth-child(5),.topic-list>*:nth-child(5){animation-delay:275ms}
+.home-menu>*:nth-child(6),.course-grid>*:nth-child(6),.stats>*:nth-child(6),.topic-list>*:nth-child(6){animation-delay:330ms}
+.home-menu>*:nth-child(7),.course-grid>*:nth-child(7),.stats>*:nth-child(7),.topic-list>*:nth-child(7){animation-delay:385ms}
+.home-menu>*:nth-child(8),.course-grid>*:nth-child(8),.stats>*:nth-child(8),.topic-list>*:nth-child(8){animation-delay:440ms}
+.home-menu>*:nth-child(9),.course-grid>*:nth-child(9),.stats>*:nth-child(9),.topic-list>*:nth-child(9){animation-delay:495ms}
+</style></head>
+<body>
+<header class="app-header"><div class="header-inner"><a class="brand" href="index.html" style="text-decoration:none">BomiScholar <small>Academic study planner</small></a><div class="profile"><div><div class="profile-name" id="header-name">Welcome</div><div class="profile-level" id="header-level">Your study workspace</div></div><div class="avatar" id="avatar">B</div><a class="btn btn-line" href="index.html" style="text-decoration:none">Home</a><button class="btn btn-line" onclick="toggleTheme()" id="theme-button">Dark mode</button><button class="btn btn-line" onclick="editProfile()">Edit profile</button></div></div></header>
+<div class="layout"><aside class="sidebar"><div class="nav-label">Workspace</div><button class="nav-btn active" data-view="dashboard" onclick="showView('dashboard')">Overview</button><button class="nav-btn" data-view="timetable" onclick="showView('timetable')">Timetables</button><button class="nav-btn" data-view="plan50" onclick="showView('plan50')">50-day exam plan</button><button class="nav-btn" data-view="courses" onclick="showView('courses')">Course outline</button><button class="nav-btn" data-view="study" onclick="showView('study')">Study pages</button><button class="nav-btn" data-view="scores" onclick="showView('scores')">Score Bank</button><button class="nav-btn" data-view="strategy" onclick="showView('strategy')">Study framework</button><button class="nav-btn" data-view="ask" onclick="showView('ask')">Ask BomiScholar ✦</button><button class="nav-btn" onclick="openFb()">Feedback</button></aside>
+<main class="main">
+<section class="view active" id="view-dashboard"><div class="welcome"><div class="eyebrow">First semester · Academic command centre</div><h1>Welcome back, <span id="welcome-name">Scholar</span>.</h1><p>Build understanding steadily, track what you have read, and use your results to guide revision.</p></div>
+<div class="stats"><div class="card"><div class="stat-label">Topics read</div><div class="stat-value" id="stat-read">0 / 0</div><div class="stat-note">Marked as read by you</div></div><div class="card"><div class="stat-label">Reading progress</div><div class="stat-value" id="stat-progress">0%</div><div class="progress"><span id="progress-bar" style="width:0%"></span></div></div><div class="card"><div class="stat-label">Assessments recorded</div><div class="stat-value" id="stat-attempts">0</div><div class="stat-note">Recorded in your Score Bank</div></div><div class="card"><div class="stat-label">Average score</div><div class="stat-value" id="stat-average">—</div><div class="stat-note">Across recorded assessments</div></div></div>
+<div class="card" id="exam-countdown-card" style="margin:0 0 18px;background:linear-gradient(110deg,#eef4fb,#fff);border-color:#d7e3f1"><div class="row-between" style="align-items:center;flex-wrap:wrap"><div><div class="stat-label">EXAM COUNTDOWN</div><div class="countdown-grid" aria-live="off"><div class="count-unit"><div class="count-number" id="count-months">0</div><div class="count-label">Months</div></div><div class="count-unit"><div class="count-number" id="count-days">0</div><div class="count-label">Days</div></div><div class="count-unit"><div class="count-number" id="count-hours">00</div><div class="count-label">Hours</div></div><div class="count-unit"><div class="count-number" id="count-minutes">00</div><div class="count-label">Minutes</div></div><div class="count-unit"><div class="count-number" id="count-seconds">00</div><div class="count-label">Seconds</div></div></div><div class="stat-note" id="exam-date-label">Target date estimated from your 101-day notice</div></div><div style="min-width:180px"><label class="small" for="exam-date-input">Exam date (editable)</label><input class="field" id="exam-date-input" type="date" value="2027-02-21" onchange="saveExamDate(this.value)"></div></div></div><div class="section-head"><h2>Course progress</h2><span class="muted small" id="progress-caption">Your reading activity appears here.</span></div><div class="course-grid" id="dashboard-courses"></div>
+<div class="section-head"><h2>Continue studying</h2><button class="btn btn-soft" onclick="showView('study')">Open study pages</button></div><div class="card" id="continue-card"><p class="muted small">Choose a course and topic in Study Pages to begin.</p></div></section>
+<section class="view" id="view-timetable">
+<div class="section-head"><div><h2>My weekly timetable</h2><p class="muted small">Your lecture schedule and a matching evening reading plan in one place.</p></div></div>
+<div class="toolbar" style="margin-bottom:14px"><button class="btn btn-primary" onclick="document.getElementById('lecture-section').scrollIntoView({behavior:'smooth'})">Lecture timetable</button><button class="btn btn-soft" onclick="document.getElementById('reading-section').scrollIntoView({behavior:'smooth'})">Reading timetable</button></div>
+<div class="card" id="lecture-section"><div class="row-between"><div><h3 style="margin:0">Lecture timetable</h3><p class="muted small" style="margin:3px 0 0">SBMS · Class 30</p></div><span class="pill">Monday–Friday</span></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Day</th><th>Course</th><th>Location</th><th>Time</th></tr></thead><tbody id="lecture-rows"></tbody></table></div><p class="small muted" style="margin:12px 0 0">Tuesday: no scheduled lectures. COS 101 is included in your course list.</p><div class="notice" style="margin-top:12px"><strong>Timetable checks:</strong> GNS 101 and GNS 103 are both listed on Wednesday from 2:00–4:00 PM. COS 101 is on Monday and Friday. Monday’s listed COS 101 time (4:00–6:00 PM) overlaps MTS 101 (4:00–7:00 PM). Friday’s COS 101 time and venue have not yet been supplied.</div></div>
+<div class="section-head" id="reading-section"><div><h2>Evening reading timetable</h2><p class="muted small">7:00–10:00 PM · read each course the evening before its lecture. For example, Monday night prepares you for Tuesday’s classes.</p></div><span class="pill">3-hour study window</span></div>
+<div class="schedule-grid" id="schedule-grid"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Weekend consolidation</h3><p class="muted small">Saturday and Sunday are reserved for practical preparation, PHY 103 revision, unfinished topics and weekly review. These are carried over from your existing course list; they are not shown as lectures in the timetable image.</p></div>
+</section>
+<section class="view" id="view-plan50"><div class="section-head"><div><h2>50-day syllabus mastery plan</h2><p class="muted small">A first-pass learning phase followed by structured revision, practice and mock assessments.</p></div><span class="pill" id="plan-progress-label">0 / 50 days complete</span></div><div class="card" style="margin-bottom:14px"><div class="row-between"><div><strong>How the plan works</strong><p class="muted small" style="margin:4px 0 0">Days 1–40: cover the listed topics. Days 41–50: revise, practise questions and identify weak areas. Tick each day when its work is genuinely complete.</p></div><div class="stat-value" id="plan-percent">0%</div></div><div class="progress" style="margin-top:10px"><span id="plan-progress-bar" style="width:0%"></span></div><p class="small muted" style="margin:10px 0 0">The COS 101 topics now follow the 15-week delivery structure in your uploaded FUTA lecture note. Practical-course topics and GNS 103 topics remain provisional until their official manuals/outlines are supplied.</p></div><div id="plan50-list" class="schedule-grid"></div></section><section class="view" id="view-courses"><div class="section-head"><div><h2>First-semester course outline</h2><p class="muted small">Open a topic to study it. Mark it as read only after you have completed your reading.</p></div><span class="pill" id="outline-progress">0% read</span></div><div id="course-outline" class="course-grid"></div></section>
+<section class="view" id="view-study"><div class="section-head"><div><h2>Study pages</h2><p class="muted small">Each topic has its own reading page and a personal completion record.</p></div></div><div class="card"><div class="course-grid"><div><label class="small" for="course-select">Course</label><select class="field" id="course-select" onchange="populateTopicSelect()"></select></div><div><label class="small" for="topic-select">Topic</label><select class="field" id="topic-select"></select></div></div><div class="toolbar" style="margin-top:14px"><button class="btn btn-primary" onclick="openStudyPage()">Open topic page</button><button class="btn btn-soft" onclick="showView('courses')">Browse course outline</button></div></div><div id="study-page" style="margin-top:14px"></div></section>
+<section class="view" id="view-scores"><div class="section-head"><div><h2>Score Bank</h2><p class="muted small">CBT scores and other assessments are stored here on this device.</p></div></div><div class="card"><form id="score-form"><div class="course-grid"><div><label class="small">Course</label><select class="field" id="score-course"></select></div><div><label class="small">Assessment / CBT name</label><input class="field" id="score-label" required placeholder="e.g. Chemical Kinetics CBT"></div><div><label class="small">Score obtained</label><input class="field" id="score-got" type="number" min="0" step="any" required></div><div><label class="small">Maximum score</label><input class="field" id="score-max" type="number" min="1" step="any" value="50" required></div></div><div class="toolbar" style="margin-top:13px"><button class="btn btn-primary" type="submit">Save assessment</button><span class="muted small">The percentage is calculated automatically.</span></div></form></div><div class="card" style="margin-top:14px"><div class="row-between"><h3 style="margin:0">Recorded results</h3><button class="btn btn-line" onclick="exportBackup()">Export backup</button></div><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Date</th><th>Course</th><th>Assessment</th><th>Score</th><th>Percentage</th><th></th></tr></thead><tbody id="score-rows"></tbody></table></div></div></section>
+<section class="view" id="view-strategy"><div class="section-head"><div><h2>A balanced study framework</h2><p class="muted small">A practical routine for consistent learning without relying on long, exhausting sessions.</p></div></div><div class="course-grid"><article class="card"><h3>1. Understand first</h3><p class="muted small">Read for meaning. Define unfamiliar terms, identify the main principles, and work through examples before memorising details.</p></article><article class="card"><h3>2. Use active recall</h3><p class="muted small">Close your notes and explain the topic from memory. Return to the material to correct gaps.</p></article><article class="card"><h3>3. Space your revision</h3><p class="muted small">Revisit a topic after one day, three days, one week, and later as needed.</p></article><article class="card"><h3>4. Practise deliberately</h3><p class="muted small">Attempt questions without notes. Review the reasoning behind every error, not just the correct option.</p></article><article class="card"><h3>5. Balance your courses</h3><p class="muted small">Rotate subjects through the week and give more time to difficult or less familiar topics.</p></article><article class="card"><h3>6. Protect recovery time</h3><p class="muted small">Use reasonable study blocks, short breaks, adequate sleep, and time for meals and other responsibilities.</p></article></div><div class="card" style="margin-top:14px"><h3>Data and progress</h3><p class="muted small">Your name, reading progress, timetables, and score records are saved in this browser on this device. Use Export backup periodically if you want a copy. Clearing browser data or changing devices may remove locally stored records.</p></div></section>
+<section class="view" id="view-ask"><div class="section-head"><div><h2>Ask BomiScholar ✦</h2><p class="muted small">Answers come only from the course materials inside this app.</p></div></div><div class="card chat"><div id="chat-log"></div><div id="chips" class="toolbar"></div><form id="chat-form" class="onboard-row" style="margin-top:12px"><input class="field" id="chat-input" placeholder="Ask about a topic, e.g. union of sets" autocomplete="off"><button class="btn btn-primary">Ask</button></form></div></section></main></div><footer class="footer">BomiScholar · Academic command centre · Progress is saved locally on this device. · <a href="index.html">Back to home page</a></footer>
+<div class="modal-backdrop" id="profile-modal"><form class="modal" id="profile-form"><h2>Set up your study profile</h2><p class="muted small">Enter the name you want displayed at the top of your study planner.</p><div class="form-row"><label for="profile-name">Your name</label><input class="field" id="profile-name" required maxlength="60" placeholder="Enter your name"></div><div class="form-row"><label for="profile-level">Academic level</label><select class="field" id="profile-level"><option value="100 Level">100 Level</option><option value="200 Level">200 Level</option><option value="300 Level">300 Level</option><option value="400 Level">400 Level</option><option value="500 Level">500 Level</option><option value="600 Level">600 Level</option></select></div><div class="toolbar" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">Save profile</button></div></form></div>
+<script>
+'use strict';
+const COURSES=[
+{id:'MTS 101',name:'Introductory Mathematics I',topics:['Set Theory','Real Number & Mathematical Induction','Sequence and Series','Quadratic Equations and Polynomial','Binomial Theorem and Expansion','Circular Measure','Trigonometric Functions']},
+{id:'GNS 101',name:'Use of English I',topics:['Time Management','Study Skills','Word Formation','Parts of Speech','Aspect of English Grammar','Note-taking / Note-making']},
+{id:'GNS 103',name:'General Studies',topics:['Course topics to be confirmed from the official GNS 103 outline'],provisional:true},
+{id:'COS 101',name:'Introduction to Computing',topics:['Introduction to Computing and Brief History of Computing','Generations and Evolution of Computers','Basic Components and Functional Organization of Computers','Input Devices, Output Devices and Computer Peripherals','Computer Hardware and Hardware Organization','Computer Software and Operating Systems','Human-Ware and Computer System Management','Diverse and Growing Applications of Computing','Data, Information and Information Processing','The Internet: History, Architecture and Technologies','Applications and Impact of the Internet on Society','Different Areas and Programmes in the Computing Discipline','Career Opportunities and Professional Specializations','Emerging Technologies and the Future of Computing','Computer Ethics, Revision and Assessment']},
+{id:'CHE 101',name:'General Chemistry I',topics:['Atomic Theory','Electronic Theory of Atoms','Chemical Equilibrium','Chemical Kinetics','Thermochemistry','Electrochemistry','Radioactivity','Solution']},
+{id:'CHE 103',name:'Chemistry Practical',topics:['Laboratory Safety and Apparatus','Measurement and Experimental Errors','Preparation of Solutions','Acid–Base Titration','Qualitative Analysis','Separation Techniques','Recording and Reporting Results'],provisional:true},
+{id:'PHY 101',name:'General Physics I',topics:['Units and Measurements','Vectors and Scalars','Kinematics','Work and Energy','Projectile Motion','Mass and Weight',"Newton's Laws of Motion",'Statics and Dynamics','Rotational Dynamics and Angular Momentum']},
+{id:'PHY 103',name:'General Physics II',topics:['Matter','Elasticity','Capillarity','Hydrostatics','Hydrodynamics','Surface Tension','Viscosity','Upthrust','Temperature']},
+{id:'PHY 107',name:'Physics Laboratory',topics:['Practical topics to be confirmed from the official PHY 107 laboratory manual'],provisional:true},
+{id:'BIO 101',name:'General Biology',topics:['Biodiversity','Interrelationship Between Plants and Heredity','Classification of Plants','Cell','Ecology','Reproduction','Bryophytes and Pteridophytes','Variation','Virus, Fungi, Algae and Bacteria','Angiosperms','Flowering Plants']},
+{id:'BIO 103',name:'Biology Practical',topics:['Microscope Use and Care','Cell and Tissue Observation','Biological Drawing and Labelling','Plant Specimen Study','Animal Specimen Study','Classification and Identification','Ecological Sampling'],provisional:true}
+];
+const KEY='lumina_read_gpa_data_v3';
+const oldKeys=['lumina_read_gpa_data_v2','luminaread_futa_v1'];
+function freshData(){return {profile:{name:'',level:'100 Level'},read:{},scores:[]}}
+function normalizeCourseId(id){const v=String(id||'').toLowerCase().replace(/\s+/g,'');const map={mts101:'MTS 101',gns101:'GNS 101',gns103:'GNS 103',cos101:'COS 101',che101:'CHE 101',che103:'CHE 103',phy101:'PHY 101',phy103:'PHY 103',phy107:'PHY 107',bio101:'BIO 101',bio103:'BIO 103'};return map[v]||String(id||'');}
+function loadData(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')return {...freshData(),...d,profile:{...freshData().profile,...(d.profile||{})},read:d.read||{},scores:Array.isArray(d.scores)?d.scores:[]};}catch(e){}for(const k of oldKeys){try{let old=JSON.parse(localStorage.getItem(k));if(old){let d=freshData();d.profile={name:old.userProfile?.name||'',level:old.userProfile?.level||'100 Level'};d.scores=(old.testScores||old.scores||[]).map(s=>({date:s.date||new Date().toISOString().slice(0,10),courseId:normalizeCourseId(s.courseId||s.course||''),label:s.type||s.label||'Assessment',got:Number(s.score??s.got??0),max:Number(s.max||100)}));(old.courses||[]).forEach(c=>(c.chapters||[]).forEach(ch=>{if(ch.done||Number(ch.completedPages)>=Number(ch.totalPages||1))d.read[topicKey(normalizeCourseId(c.id),ch.title)]={read:true,date:'Imported'};}));return d;}}catch(e){}}return freshData()}
+let data=loadData();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert('Your browser could not save this change. Please check available device storage.');}renderAll()}
+function topicKey(course,topic){return course+'::'+topic}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function allTopics(){return COURSES.flatMap(c=>c.topics.map(t=>({course:c,topic:t,key:topicKey(c.id,t)})))}
+function readCount(){return allTopics().filter(x=>data.read[x.key]?.read).length}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+id));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='study')populateTopicSelect();}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('lumina_theme',document.body.classList.contains('dark')?'dark':'light');document.getElementById('theme-button').textContent=document.body.classList.contains('dark')?'Light mode':'Dark mode';}
+function editProfile(){document.getElementById('profile-name').value=data.profile.name||'';document.getElementById('profile-level').value=data.profile.level||'100 Level';document.getElementById('profile-modal').classList.add('show');}
+document.getElementById('profile-form').addEventListener('submit',e=>{e.preventDefault();let name=document.getElementById('profile-name').value.trim();if(!name)return;data.profile={name,level:document.getElementById('profile-level').value};document.getElementById('profile-modal').classList.remove('show');persist();});
+function profileRender(){let n=data.profile.name||'Scholar';document.getElementById('header-name').textContent=n;document.getElementById('welcome-name').textContent=n;document.getElementById('header-level').textContent=data.profile.level||'Study workspace';document.getElementById('avatar').textContent=n.trim().charAt(0).toUpperCase()||'L';}
+function renderDashboard(){let total=allTopics().length,done=readCount(),pct=total?Math.round(done/total*100):0,s=data.scores;document.getElementById('stat-read').textContent=done+' / '+total;document.getElementById('stat-progress').textContent=pct+'%';document.getElementById('progress-bar').style.width=pct+'%';document.getElementById('stat-attempts').textContent=s.length;document.getElementById('stat-average').textContent=s.length?Math.round(s.reduce((a,x)=>a+(x.max?x.got/x.max*100:0),0)/s.length)+'%':'—';document.getElementById('progress-caption').textContent=done+' topics marked as read';document.getElementById('dashboard-courses').innerHTML=COURSES.map(c=>{let n=c.topics.filter(t=>data.read[topicKey(c.id,t)]?.read).length,p=Math.round(n/c.topics.length*100);return `<article class="card course-card"><div class="row-between"><h3>${esc(c.id)}</h3><span class="pill">${n}/${c.topics.length} read</span></div><p>${esc(c.name)}${c.provisional?' · provisional outline':''}</p><div class="progress"><span style="width:${p}%"></span></div></article>`}).join('');let last=allTopics().find(x=>!data.read[x.key]?.read);document.getElementById('continue-card').innerHTML=last?`<div class="row-between"><div><strong>${esc(last.topic)}</strong><div class="small muted">${esc(last.course.id)} · ${esc(last.course.name)}</div></div><button class="btn btn-primary" onclick="quickStudy('${esc(last.course.id)}','${esc(last.topic)}')">Continue</button></div>`:'<p class="status">All listed topics have been marked as read. Continue revising and practising.</p>';}
+function renderCourses(){document.getElementById('course-outline').innerHTML=COURSES.map(c=>{let n=c.topics.filter(t=>data.read[topicKey(c.id,t)]?.read).length,p=Math.round(n/c.topics.length*100);return `<article class="card"><div class="row-between"><div><h3 style="margin:0">${esc(c.id)}</h3><p class="small muted" style="margin:3px 0 10px">${esc(c.name)}</p></div><span class="pill">${n}/${c.topics.length}</span></div><div class="progress"><span style="width:${p}%"></span></div><div class="topic-list" style="margin-top:12px">${c.topics.map(t=>{let done=!!data.read[topicKey(c.id,t)]?.read;return `<div class="topic-row ${done?'read':''}"><div><strong>${esc(t)}</strong><div class="topic-meta">${done?'Read on '+esc(data.read[topicKey(c.id,t)].date||'date not recorded'):'Not yet marked as read'}</div></div><div class="topic-actions"><button class="btn btn-soft" onclick="quickStudy('${esc(c.id)}','${esc(t)}')">Open</button>${done?'<span class="tag-read">✓ Read</span>':''}</div></div>`}).join('')}</div>${c.provisional?'<p class="small muted" style="margin:10px 0 0">Provisional topic list — confirm against your official course outline or practical manual.</p>':''}</article>`}).join('');let total=allTopics().length,pct=Math.round(readCount()/total*100);document.getElementById('outline-progress').textContent=pct+'% read';}
+function populateTopicSelect(){let c=COURSES.find(x=>x.id===document.getElementById('course-select').value)||COURSES[0];document.getElementById('topic-select').innerHTML=c.topics.map((t,i)=>`<option value="${i}">${esc(t)}${data.read[topicKey(c.id,t)]?.read?' ✓':''}</option>`).join('');}
+function quickStudy(cid,topic){document.getElementById('course-select').value=cid;populateTopicSelect();let c=COURSES.find(x=>x.id===cid),i=c.topics.indexOf(topic);document.getElementById('topic-select').value=String(i);showView('study');openStudyPage();}
+function openStudyPage(){let c=COURSES.find(x=>x.id===document.getElementById('course-select').value)||COURSES[0],t=c.topics[Number(document.getElementById('topic-select').value)||0],key=topicKey(c.id,t),done=!!data.read[key]?.read;document.getElementById('study-page').innerHTML=`<article class="card lesson"><div class="eyebrow muted">${esc(c.id)} · ${esc(c.name)}</div><h2>${esc(t)}</h2><p class="muted small">Individual topic study page</p><div class="objective"><strong>Study objectives</strong><ul><li>State the meaning and scope of ${esc(t.toLowerCase())}.</li><li>Identify and explain the important terms and principles in your lecture material.</li><li>Work through the relevant examples, diagrams, calculations or observations.</li><li>Summarise the topic in your own words and test your recall.</li></ul></div><h3>Reading notes</h3><p>Use this page alongside your lecturer's notes, recommended textbook and class materials. Organise your reading under definitions, key concepts, explanations, worked examples or diagrams, applications, and a short summary.</p><div class="notice"><strong>Course-material note:</strong> The course outline currently available contains topic headings, not the full lecture content. This page does not invent lecture facts or present generic text as a comprehensive note. Upload the lecture material for this topic to build the detailed, course-accurate note and its 50-question CBT.</div><h3>Personal reading checklist</h3><ul><li>I have read the full lecture material for this topic.</li><li>I understand the key terms and can explain them without copying.</li><li>I have reviewed examples, diagrams or calculations where applicable.</li><li>I have written a short summary and identified anything I still need to ask.</li></ul><div class="toolbar" style="margin-top:18px"><button class="btn ${done?'btn-soft':'btn-green'}" onclick="toggleRead('${esc(c.id)}','${esc(t)}')">${done?'Mark as not read':'Mark topic as read'}</button><span class="status" id="read-status">${done?'✓ This topic is recorded as read.':'Reading progress has not yet been recorded.'}</span></div></article>`;}
+function toggleRead(cid,t){let k=topicKey(cid,t);if(data.read[k]?.read)delete data.read[k];else data.read[k]={read:true,date:new Date().toLocaleDateString()};persist();openStudyPage();}
+const lectureTimetable=[
+['Monday','CHE 101','ETF','10:00 AM–12:00 PM'],
+['Monday','BIO 101','OLD 1K CAP','2:00–4:00 PM'],
+['Monday','MTS 101','LT 1','4:00–7:00 PM'],
+['Monday','COS 101','SOC LT1','4:00–6:00 PM'],
+['Wednesday','GNS 101','NEW 1K CAP','2:00–4:00 PM'],
+['Wednesday','GNS 103','FBN LT','2:00–4:00 PM'],
+['Thursday','PHY 101','OLD 1K CAP','10:00 AM–12:00 PM'],
+['Thursday','PHY 107','PHY Lab.','2:00–5:00 PM'],
+['Friday','BIO 101','LT 1','8:00–10:00 AM'],
+['Friday','COS 101','Time/venue not supplied','Confirm with class timetable']
+];
+const readingTimetable={
+Sunday:[['7:00–7:45 PM','CHE 101','Preview Monday’s chemistry lecture; read definitions and key principles'],['7:45–8:30 PM','BIO 101','Preview Monday’s biology topic; note unfamiliar terms and diagrams'],['8:30–9:15 PM','MTS 101','Study the mathematics topic scheduled for Monday and attempt examples'],['9:15–10:00 PM','COS 101','Preview Monday’s computing topic and review key terms']],
+Monday:[['7:00–8:00 PM','Catch-up / weak topics','Use the free Tuesday lecture day to complete unfinished work from Monday'],['8:00–9:00 PM','CHE 101 / BIO 101','Practise questions from Monday’s classes'],['9:00–10:00 PM','MTS 101 / COS 101','Consolidate Monday’s learning; prepare questions for lecturers']],
+Tuesday:[['7:00–8:00 PM','GNS 101','Read ahead for Wednesday’s GNS 101 lecture'],['8:00–9:00 PM','GNS 103','Read ahead for Wednesday’s GNS 103 lecture using the official course outline'],['9:00–10:00 PM','GNS 101 / GNS 103','Make concise notes and prepare questions for both Wednesday classes']],
+Wednesday:[['7:00–8:00 PM','PHY 101','Preview Thursday’s physics lecture; review concepts and formulae'],['8:00–9:00 PM','PHY 107','Prepare for Thursday’s physics practical using the lab manual'],['9:00–10:00 PM','PHY 101 / PHY 107','Review relevant principles and practical instructions']],
+Thursday:[['7:00–8:00 PM','BIO 101','Preview Friday’s biology lecture and identify key concepts'],['8:00–9:00 PM','COS 101','Preview Friday’s COS 101 lecture using the official 74-page course note'],['9:00–10:00 PM','BIO 101 / COS 101','Active recall and practice questions for Friday’s classes']],
+Friday:[['7:00–8:00 PM','CHE 103','Prepare for chemistry practical work using the official lab manual'],['8:00–9:00 PM','BIO 103','Prepare for biology practical work using the official lab manual'],['9:00–10:00 PM','COS 101 / PHY 103','Review Friday’s COS 101 class and revise physics topics']],
+Saturday:[['7:00–8:00 PM','CHE 101 / CHE 103','Review chemistry topics and practical concepts'],['8:00–9:00 PM','BIO 101 / BIO 103','Review biology topics and practical concepts'],['9:00–10:00 PM','MTS 101 / COS 101 / PHY','Weekly recall, CBT practice and plan Sunday/Monday study']]
+};
+function renderTimetable(){
+document.getElementById('lecture-rows').innerHTML=lectureTimetable.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')+`<tr><td><strong>Tuesday</strong></td><td colspan="3" class="muted">NIL — no scheduled lectures</td></tr>`;
+document.getElementById('schedule-grid').innerHTML=Object.entries(readingTimetable).map(([day,slots])=>{const next={Sunday:'Monday',Monday:'Tuesday (no lectures)',Tuesday:'Wednesday',Wednesday:'Thursday',Thursday:'Friday',Friday:'Saturday (no lectures)',Saturday:'Sunday (no lectures)'}[day];return `<article class="card day-card"><div class="row-between"><h3>${day}</h3><span class="pill">Prepare for ${next}</span></div>${slots.map(s=>`<div class="slot"><time>${s[0]}</time><div><strong>${s[1]}</strong><div class="muted">${s[2]}</div></div></div>`).join('')}</article>`}).join('');
+}
+document.getElementById('score-form').addEventListener('submit',e=>{e.preventDefault();let got=Number(document.getElementById('score-got').value),max=Number(document.getElementById('score-max').value);if(!Number.isFinite(got)||!Number.isFinite(max)||max<=0||got<0||got>max){alert('Enter a valid score between zero and the maximum score.');return;}data.scores.unshift({id:'score_'+Date.now(),date:new Date().toLocaleDateString(),courseId:document.getElementById('score-course').value,label:document.getElementById('score-label').value.trim(),got,max});e.target.reset();document.getElementById('score-max').value=50;persist();});
+function renderScores(){document.getElementById('score-rows').innerHTML=data.scores.length?data.scores.map((s,i)=>`<tr><td>${esc(s.date)}</td><td>${esc(s.courseId)}</td><td>${esc(s.label)}</td><td>${s.got}/${s.max}</td><td><strong>${Math.round(s.got/s.max*100)}%</strong></td><td><button class="btn btn-line" onclick="deleteScore(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No assessments recorded yet.</td></tr>';}
+function deleteScore(i){if(confirm('Delete this score record?')){data.scores.splice(i,1);persist();}}
+function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BomiScholar-backup.json';a.click();URL.revokeObjectURL(url);}
+function renderAll(){profileRender();renderDashboard();renderCourses();renderScores();}
+function init(){if(localStorage.getItem('lumina_theme')==='dark'){document.body.classList.add('dark');document.getElementById('theme-button').textContent='Light mode';}let opts=COURSES.map(c=>`<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.name)}</option>`).join('');document.getElementById('course-select').innerHTML=opts;document.getElementById('score-course').innerHTML=opts;populateTopicSelect();renderTimetable();renderAll();if(!data.profile.name)editProfile();}
+init();
+</script>
+<script>
+/* BomiScholar enhancement layer: topic notes, scroll-based reading, and CBT */
+(function(){
+  const profileFlag='lumina_name_confirmed_v4';
+  const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const concepts={
+   'Set Theory':['A set is a well-defined collection of distinct objects called elements.','Membership is written with ∈, while non-membership is written with ∉.','The union A ∪ B contains elements that belong to A or B or both.','The intersection A ∩ B contains only elements common to both sets.','The complement of A contains elements in the universal set that are not in A.'],
+   'Real Number & Mathematical Induction':['Real numbers include rational and irrational numbers and can be represented on a number line.','The real number system includes natural numbers, whole numbers, integers, rational numbers and irrational numbers.','Mathematical induction is a proof method for statements indexed by positive integers.','An induction proof has a base case and an inductive step.','In the inductive step, assume the statement holds for n=k and prove it for n=k+1.'],
+   'Sequence and Series':['A sequence is an ordered list of terms following a rule.','An arithmetic sequence has a constant difference between consecutive terms.','A geometric sequence has a constant ratio between consecutive non-zero terms.','A series is the sum of terms of a sequence.','The nth term formula helps find a specified term without listing every preceding term.'],
+   'Quadratic Equations and Polynomial':['A quadratic equation has degree two and can be written ax²+bx+c=0, where a is non-zero.','The discriminant b²−4ac determines the nature of the roots of a quadratic equation.','The quadratic formula is x=(-b±√(b²−4ac))/(2a).','A polynomial is an expression made from variables and coefficients using non-negative integer powers.','A root or zero of a polynomial is a value that makes the polynomial equal to zero.'],
+   'Binomial Theorem and Expansion':['The binomial theorem expands powers of a sum such as (a+b)^n.','For a non-negative integer n, the expansion has n+1 terms.','Binomial coefficients are given by nCr=n!/[r!(n-r)!].','The general term in (a+b)^n is nCr a^(n-r)b^r.','Pascal’s triangle provides binomial coefficients for successive non-negative integer powers.'],
+   'Circular Measure':['An angle in radians is the ratio of arc length to radius.','One complete revolution is 2π radians or 360 degrees.','To convert degrees to radians, multiply by π/180.','Arc length is s=rθ when θ is measured in radians.','Sector area is A=½r²θ when θ is measured in radians.'],
+   'Trigonometric Functions':['Sine, cosine and tangent relate angles to side ratios in a right-angled triangle.','sin θ = opposite/hypotenuse and cos θ = adjacent/hypotenuse.','tan θ = opposite/adjacent = sin θ/cos θ where defined.','The identity sin²θ+cos²θ=1 holds for all real angles.','Trigonometric functions are periodic and are used to model repeating phenomena.'],
+   'Atomic Theory':['An atom is the smallest unit of an element that retains its chemical identity.','The nucleus contains protons and neutrons, while electrons occupy the space around it.','The atomic number equals the number of protons in a neutral atom.','The mass number is the total number of protons and neutrons.','Isotopes are atoms of the same element with equal proton numbers but different neutron numbers.'],
+   'Electronic Theory of Atoms':['Electrons occupy quantised energy levels around the nucleus.','The principal quantum number describes the main energy level or shell.','Orbitals describe regions where an electron is likely to be found.','The Aufbau principle states that lower-energy orbitals are filled before higher-energy orbitals.','Pauli exclusion and Hund’s rule help determine electron arrangements in orbitals.'],
+   'Chemical Equilibrium':['Chemical equilibrium is a dynamic state in which forward and reverse reaction rates are equal.','At equilibrium, concentrations remain constant with time but are not necessarily equal.','The equilibrium constant relates product and reactant activities or concentrations at a given temperature.','A catalyst speeds up both forward and reverse reactions but does not change the equilibrium position.','Le Chatelier’s principle predicts how an equilibrium system responds to a change in conditions.'],
+   'Chemical Kinetics':['Chemical kinetics studies reaction rates and the factors that affect them.','Reaction rate measures the change in concentration of a reactant or product per unit time.','Increasing temperature often increases reaction rate because a greater fraction of collisions exceed activation energy.','A catalyst provides an alternative pathway with lower activation energy.','Reaction order is determined experimentally from the rate law and is not always equal to stoichiometric coefficients.'],
+   'Thermochemistry':['Thermochemistry studies heat changes accompanying physical and chemical processes.','An exothermic process releases heat to its surroundings and has negative enthalpy change.','An endothermic process absorbs heat and has positive enthalpy change.','Enthalpy change is commonly represented by ΔH.','Hess’s law states that total enthalpy change is independent of the route taken between the same initial and final states.'],
+   'Electrochemistry':['Electrochemistry studies relationships between chemical reactions and electrical energy.','Oxidation is loss of electrons, while reduction is gain of electrons.','Oxidation occurs at the anode and reduction occurs at the cathode.','A galvanic cell converts spontaneous chemical energy into electrical energy.','Electrons move through the external circuit from anode to cathode in a galvanic cell.'],
+   'Radioactivity':['Radioactivity is the spontaneous disintegration of unstable atomic nuclei.','Alpha radiation consists of helium nuclei and has relatively low penetrating power.','Beta radiation consists of fast electrons or positrons emitted during nuclear transformation.','Gamma radiation is high-energy electromagnetic radiation.','Half-life is the time required for half of the radioactive nuclei in a sample to decay.'],
+   'Solution':['A solution is a homogeneous mixture of solute and solvent.','The solute is the substance dissolved; the solvent is the dissolving medium.','Molarity is the number of moles of solute per litre of solution.','Dilution reduces concentration by adding solvent while the amount of solute remains constant.','Solubility describes the maximum amount of solute that dissolves in a specified amount of solvent under stated conditions.'],
+   'Units and Measurements':['A physical quantity is expressed as a numerical value multiplied by a unit.','The SI base quantities include length, mass, time, electric current, temperature, amount of substance and luminous intensity.','Dimensional analysis checks whether equations are dimensionally consistent.','Accuracy describes closeness to an accepted value, while precision describes agreement among repeated measurements.','Random and systematic errors affect measurements in different ways.'],
+   'Vectors and Scalars':['A scalar has magnitude only, while a vector has both magnitude and direction.','Displacement, velocity, acceleration and force are vector quantities.','Mass, time, temperature and energy are scalar quantities.','Vectors can be resolved into perpendicular components.','The resultant vector is the vector sum of two or more vectors.'],
+   'Kinematics':['Kinematics describes motion without considering the forces causing it.','Displacement is the change in position and is a vector quantity.','Velocity is the rate of change of displacement with time.','Acceleration is the rate of change of velocity with time.','For constant acceleration, the equations of motion relate displacement, velocity, acceleration and time.'],
+   'Work and Energy':['Work is done when a force causes displacement in its direction or has a component along the displacement.','For a constant force, work is W=Fs cos θ.','Kinetic energy is the energy of motion and is given by ½mv².','Gravitational potential energy near Earth’s surface is mgh relative to a chosen reference level.','The work-energy theorem states that net work equals the change in kinetic energy.'],
+   'Projectile Motion':['Projectile motion combines horizontal uniform motion and vertical accelerated motion.','Ignoring air resistance, horizontal acceleration is zero.','The vertical acceleration of a projectile near Earth is approximately g downward.','The path of an ideal projectile is parabolic.','Horizontal and vertical components are analysed independently but share the same time.'],
+   'Mass and Weight':['Mass is a measure of inertia and is measured in kilograms.','Weight is the gravitational force acting on a body.','Near Earth’s surface, weight is W=mg.','Mass is approximately constant when location changes, while weight varies with gravitational field strength.','The SI unit of weight is the newton.'],
+   "Newton's Laws of Motion":['Newton’s first law describes inertia and equilibrium under zero net force.','Newton’s second law relates net force to rate of change of momentum; for constant mass, F=ma.','Newton’s third law states that interaction forces occur in equal and opposite pairs on different bodies.','A free-body diagram shows the external forces acting on one selected object.','The net force is the vector sum of all forces acting on an object.'],
+   'Statics and Dynamics':['Statics studies bodies in equilibrium.','Translational equilibrium requires the resultant force to be zero.','Rotational equilibrium requires the resultant torque to be zero.','Dynamics studies motion together with the forces that produce it.','A torque is the turning effect of a force about an axis or pivot.'],
+   'Rotational Dynamics and Angular Momentum':['Angular displacement describes the angle through which a body rotates.','Angular velocity is the rate of change of angular displacement.','Torque is the rotational analogue of force.','For a rigid body about a fixed axis, rotational dynamics relates net torque to angular acceleration and moment of inertia.','Angular momentum is conserved when the net external torque on a system is zero.'],
+   'Matter':['Matter has mass and occupies space.','The common states of matter are solid, liquid and gas; plasma is also recognised.','Particles in solids generally vibrate about relatively fixed positions.','Liquids have a definite volume but take the shape of their container.','Gas particles are widely separated and move randomly.'],
+   'Elasticity':['Elasticity is the ability of a material to regain its original shape after a deforming force is removed, within its elastic limit.','Stress is force per unit cross-sectional area.','Strain is the ratio of change in dimension to original dimension.','Young’s modulus is the ratio of longitudinal stress to longitudinal strain within the proportional limit.','Hooke’s law states that extension is proportional to applied force within the elastic limit.'],
+   'Capillarity':['Capillarity is the rise or fall of a liquid in a narrow tube due to surface tension and adhesive/cohesive forces.','Water commonly rises in clean glass because adhesion to glass is strong relative to cohesion within water.','Mercury is depressed in a glass capillary because cohesion within mercury is strong.','Capillary rise increases as tube radius decreases, under otherwise similar conditions.','The contact angle helps determine whether a liquid rises or falls in a capillary.'],
+   'Hydrostatics':['Hydrostatics studies fluids at rest.','Pressure is force per unit area.','Pressure in a fluid at rest increases with depth.','Gauge pressure at depth h in a liquid is ρgh.','At the same depth in the same connected fluid at rest, pressure is equal.'],
+   'Hydrodynamics':['Hydrodynamics studies fluids in motion.','The continuity equation expresses conservation of mass in fluid flow.','For steady incompressible flow, A₁v₁=A₂v₂.','Bernoulli’s principle relates pressure, speed and height along a streamline for ideal steady flow.','Viscosity and turbulence affect real fluid flow.'],
+   'Surface Tension':['Surface tension is the tendency of a liquid surface to minimise its area due to cohesive forces.','Surface tension is measured as force per unit length or energy per unit area.','Surface tension explains the tendency of small liquid drops to become nearly spherical.','Surfactants can reduce the surface tension of water.','Temperature generally reduces the surface tension of a liquid.'],
+   'Viscosity':['Viscosity measures a fluid’s resistance to flow.','A more viscous fluid resists motion more strongly than a less viscous fluid under comparable conditions.','Dynamic viscosity is commonly represented by η.','For many liquids, viscosity decreases as temperature increases.','Viscosity is important in lubrication, blood flow and pipe transport.'],
+   'Upthrust':['Upthrust is the upward buoyant force exerted by a fluid on an immersed body.','Archimedes’ principle states that upthrust equals the weight of fluid displaced.','An object floats when its weight is balanced by the buoyant force.','The average density of a floating object is less than the density of the fluid.','Apparent weight in a fluid is reduced by the buoyant force.'],
+   'Temperature':['Temperature indicates the thermal state of a body and determines the direction of heat transfer.','Heat flows spontaneously from a higher-temperature body to a lower-temperature body.','The SI unit of thermodynamic temperature is kelvin.','Celsius and kelvin temperatures are related by K=°C+273.15.','Thermal expansion describes changes in dimensions as temperature changes.'],
+   'Cell':['The cell is the basic structural and functional unit of living organisms.','The cell membrane regulates movement of substances into and out of the cell.','The nucleus of a typical eukaryotic cell contains most of its genetic material.','Mitochondria are major sites of aerobic respiration and ATP production.','Ribosomes are the sites of protein synthesis.'],
+   'Ecology':['Ecology studies interactions among organisms and between organisms and their environment.','A population consists of members of the same species in an area.','A community includes populations of different species in an area.','An ecosystem includes organisms and their physical environment.','Energy flows through food chains while nutrients are recycled.'],
+   'Biodiversity':['Biodiversity refers to variety among living organisms.','Biodiversity can be considered at genetic, species and ecosystem levels.','Habitat loss, pollution, overexploitation and invasive species can threaten biodiversity.','Conservation can occur in natural habitats or outside them.','Biodiversity contributes to ecosystem stability and human well-being.'],
+   'Reproduction':['Reproduction is the biological process by which organisms produce offspring.','Asexual reproduction involves one parent and generally produces genetically similar offspring.','Sexual reproduction involves the fusion of gametes.','Fertilisation is the fusion of male and female gametes to form a zygote.','Reproduction enables continuity of a species across generations.'],
+   'Bryophytes and Pteridophytes':['Bryophytes are non-vascular plants that lack true roots, stems and leaves.','Bryophytes commonly require water for sperm to reach the egg.','Pteridophytes are vascular plants that reproduce by spores rather than seeds.','Ferns are familiar examples of pteridophytes.','The dominant life-cycle generation differs between bryophytes and many pteridophytes.'],
+   'Variation':['Variation refers to differences in characteristics among individuals of a population.','Genetic variation can arise through mutation and recombination.','Environmental factors can influence the expression of characteristics.','Continuous variation often shows a range of values, while discontinuous variation has distinct categories.','Variation provides the raw material on which natural selection can act.'],
+   'Virus, Fungi, Algae and Bacteria':['Viruses are acellular infectious agents that require host cells to replicate.','Fungi are eukaryotes that absorb nutrients and commonly have chitin in their cell walls.','Algae are a diverse group of mostly aquatic photosynthetic organisms.','Bacteria are prokaryotic organisms without a membrane-bound nucleus.','These groups differ in cell organisation, nutrition, reproduction and ecological roles.'],
+   'Angiosperms':['Angiosperms are flowering plants whose seeds are enclosed within an ovary that develops into a fruit.','Flowers are reproductive structures in angiosperms.','Pollination is the transfer of pollen from anther to stigma.','Double fertilisation is a characteristic feature of angiosperms.','Monocots and eudicots are major groups commonly introduced in angiosperm classification.'],
+   'Flowering Plants':['A typical flower may contain sepals, petals, stamens and carpels.','The stamen is the male reproductive structure and includes anther and filament.','The carpel includes stigma, style and ovary.','After fertilisation, the ovule develops into a seed and the ovary commonly develops into a fruit.','Floral structure and arrangement are useful in plant identification.'],
+   'Parts of Speech':['Nouns name people, places, things, ideas or qualities.','Verbs express actions, events or states of being.','Adjectives modify nouns and pronouns.','Adverbs commonly modify verbs, adjectives or other adverbs.','Prepositions show relationships such as place, time or direction.'],
+   'Word Formation':['Word formation describes processes through which new words are created.','Derivation forms a word by adding an affix to a base.','Compounding combines two or more bases to form a new word.','Conversion changes a word’s grammatical class without changing its form.','Clipping and blending are additional word-formation processes.'],
+   'Time Management':['Time management involves planning and controlling how time is used.','Prioritising tasks helps direct attention to important work.','Breaking large tasks into smaller steps makes them easier to begin and monitor.','A realistic timetable should include study, rest and personal responsibilities.','Reviewing a plan helps adjust it when circumstances change.'],
+   'Study Skills':['Effective study skills include active recall, spaced practice and self-testing.','Active recall involves retrieving information from memory rather than only rereading.','Spaced practice distributes revision over time.','Interleaving mixes related topics or problem types during practice.','Feedback helps identify misunderstandings and guide improvement.'],
+   'Aspect of English Grammar':['Grammar describes how words combine to form phrases, clauses and sentences.','Subject–verb agreement requires the verb to agree with its subject in person and number.','A clause contains a subject and a verb.','A sentence fragment does not express a complete independent thought.','Punctuation helps communicate sentence structure and meaning.'],
+   'Note-taking / Note-making':['Note-taking records important information during a lecture or reading.','Note-making reorganises information into a concise form for later understanding.','Headings and subheadings show relationships between ideas.','Keywords and abbreviations can improve speed when used consistently.','Reviewing notes soon after class helps clarify gaps and strengthen memory.'],
+   'Listening Skills':['Active listening involves paying attention, interpreting and responding appropriately.','Effective listeners identify main ideas and supporting details.','Non-verbal cues can contribute to meaning in face-to-face communication.','Clarifying questions help resolve uncertainty.','Distractions reduce the accuracy of listening and recall.'],
+   'Note-taking Methods':['The Cornell method separates notes, cues and a summary.','Outline notes use headings and indentation to show hierarchy.','Mind maps organise ideas around a central topic using branches.','Charting is useful when comparing several categories of information.','The best method depends on the subject, lecture structure and learner.']
+  };
+  function factsFor(course,topic){
+    if(concepts[topic]) return concepts[topic];
+    const c=course.toUpperCase();
+    if(c.startsWith('CHE')) return [`${topic} is studied in chemistry to explain the properties, behaviour or changes of substances.`,`A sound explanation of ${topic.toLowerCase()} distinguishes the key terms, conditions and units involved.`,`When studying ${topic.toLowerCase()}, connect particle-level explanations with observable evidence.`,`Chemical equations, symbols and units should be used consistently when they apply to ${topic.toLowerCase()}.`,`Experimental observations should be recorded clearly and interpreted using chemical principles.`];
+    if(c.startsWith('PHY')) return [`${topic} is a physics topic concerned with describing or explaining measurable properties of the physical world.`,`Identify the physical quantities, symbols and SI units used in ${topic.toLowerCase()}.`,`A diagram or labelled model can help identify the relationships involved in ${topic.toLowerCase()}.`,`Check equations for consistent units and state any assumptions made when solving problems.`,`Relate the mathematical description of ${topic.toLowerCase()} to the physical situation being studied.`];
+    if(c.startsWith('BIO')) return [`${topic} is studied in biology to understand living organisms, their structures, functions or interactions.`,`Use accurate biological terms when describing ${topic.toLowerCase()}.`,`Compare structures or processes by stating both similarities and differences.`,`Where specimens or diagrams are involved, use clear labels and observable features.`,`Connect the topic to organism function, survival, reproduction or the environment where relevant.`];
+    if(c.startsWith('MTS')) return [`${topic} is a mathematical topic that requires clear definitions and correct notation.`,`Identify the quantities, symbols and conditions given in a problem before selecting a method.`,`Show each logical or algebraic step so that the reasoning can be checked.`,`Substitute results back into the original condition where possible.`,`Check signs, units, domain restrictions and reasonableness of the final answer.`];
+    return [`${topic} is an academic skill or concept that should be understood before it is memorised.`,`Identify the central idea and define important terms accurately.`,`Organise supporting details under clear headings.`,`Apply the concept to examples rather than learning definitions in isolation.`,`Summarise the topic in your own words and review any unclear point.`];
+  }
+  window.lumoFacts=factsFor;
+  function noteHtml(course,topic){
+    const f=factsFor(course,topic);
+    const overview=`This lesson introduces ${topic.toLowerCase()} within ${course}. Begin with the meaning of the topic, then study its main principles, examples and applications. The course outline supplied lists the topic title but does not provide lecturer-specific explanations; these notes are a foundational study guide and should be checked against your class notes and recommended text.`;
+    return `<div class="lesson-section"><h3>1. Introduction and meaning</h3><p>${safe(overview)}</p><p>When approaching this topic, first ask: what does it describe, why is it important, and what evidence or examples help explain it? Understanding the purpose of a concept makes later details easier to remember.</p></div><div class="lesson-section"><h3>2. Core concepts and explanations</h3>${f.map((x,i)=>`<div class="key-point"><strong>Key point ${i+1}.</strong> ${safe(x)}</div>`).join('')}</div><div class="lesson-section"><h3>3. How to study and apply the topic</h3><ol><li>Write the definition of each new term in your own words.</li><li>List the symbols, classifications, stages or components that belong to the topic.</li><li>Work through at least two examples from your lecture material or textbook.</li><li>Explain the topic aloud without looking at the notes, then check what you missed.</li><li>Attempt the CBT below and review every explanation, including questions you answered correctly by guessing.</li></ol></div><div class="lesson-section"><h3>4. Common errors to avoid</h3><ul><li>Memorising a definition without understanding what it means.</li><li>Confusing similar terms or using symbols and units incorrectly.</li><li>Skipping diagrams, worked examples, assumptions or exceptions in your lecturer’s material.</li><li>Moving to the next topic without checking whether you can explain the main ideas independently.</li></ul></div><div class="lesson-section"><h3>5. Lesson summary</h3><p>${safe(f[0])} ${safe(f[1])} Keep the remaining key points as a short revision checklist. The most useful test of understanding is whether you can explain the idea and apply it to a new example.</p></div><div class="lesson-callout"><strong>Source note:</strong> The uploaded first-semester outline supplies topic headings only. These are foundational supplementary notes, not a replacement for your lecturer’s full notes or practical manual. Practical course outlines are provisional until your department’s manuals are available.</div>`;
+  }
+  const stems=[
+    'Which of the following statements about this topic is NOT correct?',
+    'Identify the incorrect statement.',
+    'A learner is checking their understanding. Which claim should be rejected?',
+    'Which option contains an inaccurate description?',
+    'Select the statement that does not agree with the lesson.',
+    'Which statement would need correction in a student’s notes?',
+    'Choose the false statement.',
+    'Which option is inconsistent with the accepted principle?',
+    'Which claim is not supported by the topic notes?',
+    'Find the statement that is wrong.'
+  ];
+  function buildQuestions(course,topic){
+    const facts=factsFor(course,topic);const qs=[];
+    for(let round=0;round<10;round++){
+      for(let i=0;i<5;i++){
+        const falseStatement='It is not true that '+facts[i].charAt(0).toLowerCase()+facts[i].slice(1);
+        const options=[falseStatement,...facts.filter((_,j)=>j!==i)];
+        const shift=(round+i)%4;const rotated=options.slice(shift).concat(options.slice(0,shift));
+        qs.push({q:`${stems[round]} (${topic})`,options:rotated,answer:rotated.indexOf(falseStatement),explanation:`This is the incorrect claim. The accurate principle is: ${facts[i]}`});
+      }
+    }
+    return qs;
+  }
+  let activeQuiz=null;
+  window.openStudyPage=function(){
+    const c=COURSES.find(x=>x.id===document.getElementById('course-select').value)||COURSES[0];
+    const t=c.topics[Number(document.getElementById('topic-select').value)||0];const key=topicKey(c.id,t);
+    const saved=data.read[key]||{};const progress=Math.max(0,Math.min(100,Number(saved.progress)||0));const questions=buildQuestions(c.id,t);
+    document.getElementById('study-page').innerHTML=`<article class="card lesson"><div class="reading-meter"><div class="reading-meter-top"><span>Reading progress · scroll through the lesson</span><strong id="reading-percent">${progress}%</strong></div><div class="progress"><span id="reading-bar" style="width:${progress}%"></span></div><div class="small muted" id="reading-hint" style="margin-top:6px">Your progress saves automatically as you read. Reach 90% to record the topic as completed.</div></div><div class="eyebrow muted">${safe(c.id)} · ${safe(c.name)}</div><h2>${safe(t)}</h2><p class="muted small">Study lesson · estimated 20–30 minutes, depending on your pace</p><div class="objective"><strong>Learning outcomes</strong><ul><li>Explain the meaning and purpose of ${safe(t.toLowerCase())}.</li><li>Identify its central principles and key terminology.</li><li>Apply the ideas to examples and examination questions.</li><li>Recall the important points without looking at the notes.</li></ul></div><div id="lesson-content">${noteHtml(c.id,t)}</div><section class="cbt-panel" id="cbt-panel"><div class="section-head"><div><h2>Topic CBT</h2><p class="small muted">50 practice items · four options each · automatic marking and explanations</p></div><span class="pill">50 marks</span></div><div class="lesson-callout">Answer all questions and submit once you are ready. Your result will be added automatically to the Score Bank.</div><form id="topic-cbt-form"><div id="cbt-questions">${questions.map((q,i)=>`<fieldset class="cbt-question"><legend>${i+1}. ${safe(q.q)}</legend>${q.options.map((o,j)=>`<label class="cbt-option"><input type="radio" name="q${i}" value="${j}" required><span><strong>${'ABCD'[j]}.</strong> ${safe(o)}</span></label>`).join('')}</fieldset>`).join('')}</div><div class="cbt-actions"><button class="btn btn-primary" type="submit">Submit CBT</button><button class="btn btn-line" type="button" onclick="document.getElementById('topic-cbt-form').reset()">Clear answers</button></div></form><div id="cbt-result"></div></section></article>`;
+    const lesson=document.querySelector('#study-page .lesson');
+    const updateProgress=()=>{
+      const rect=lesson.getBoundingClientRect();const total=lesson.scrollHeight-window.innerHeight;const passed=Math.max(0,Math.min(100,Math.round((window.scrollY+window.innerHeight-(lesson.getBoundingClientRect().top+window.scrollY))/Math.max(1,lesson.scrollHeight)*100)));
+      const pct=Math.max(Number(data.read[key]?.progress)||progress,passed);const bar=document.getElementById('reading-bar'),label=document.getElementById('reading-percent');if(bar)bar.style.width=pct+'%';if(label)label.textContent=pct+'%';
+      if(pct>Number(data.read[key]?.progress||0)){data.read[key]={...(data.read[key]||{}),progress:pct,lastRead:new Date().toISOString()};try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+      if(pct>=90&&!data.read[key]?.read){data.read[key]={...(data.read[key]||{}),read:true,progress:pct,date:new Date().toLocaleDateString()};try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){};const hint=document.getElementById('reading-hint');if(hint)hint.textContent='✓ Topic completed and saved to your reading progress.';renderAll();}
+    };
+    window.removeEventListener('scroll',window._luminaScrollTrack||(()=>{}));window._luminaScrollTrack=updateProgress;window.addEventListener('scroll',updateProgress,{passive:true});
+    document.getElementById('topic-cbt-form').addEventListener('submit',function(e){e.preventDefault();gradeQuiz(c,t,questions);});
+    updateProgress();
+  };
+  window.gradeQuiz=function(course,topic,questions){
+    const form=document.getElementById('topic-cbt-form');const fd=new FormData(form);let score=0;const review=[];
+    questions.forEach((q,i)=>{const val=fd.get('q'+i);const selected=val===null?-1:Number(val);const ok=selected===q.answer;if(ok)score++;review.push({q:q.q,selected,answer:q.answer,options:q.options,explanation:q.explanation,ok});});
+    const pct=Math.round(score/questions.length*100);const label=course+' · '+topic+' CBT';data.scores.unshift({id:'cbt_'+Date.now(),date:new Date().toLocaleDateString(),courseId:course,label,got:score,max:questions.length,percent:pct});
+    try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}renderAll();
+    const result=document.getElementById('cbt-result');result.innerHTML=`<div class="cbt-result"><h3 style="margin:0 0 5px">CBT result: ${score}/50 (${pct}%)</h3><p class="small muted" style="margin:0">${pct>=80?'Strong performance. Review the explanations to consolidate your understanding.':pct>=60?'Good attempt. Review the missed questions and revisit the relevant notes.':'Use the feedback to identify gaps, then study the topic again before retaking the CBT.'} Your score has been saved to the Score Bank.</p><div class="cbt-actions"><button class="btn btn-soft" type="button" onclick="document.getElementById('cbt-review').hidden=!document.getElementById('cbt-review').hidden">Show / hide answer review</button><button class="btn btn-line" type="button" onclick="openStudyPage()">Retake CBT</button></div></div><div id="cbt-review" hidden>${review.map((r,i)=>`<div class="cbt-review-item"><strong>${i+1}. ${safe(r.q)}</strong><div class="${r.ok?'cbt-correct':'cbt-wrong'}">${r.ok?'Correct':'Incorrect'} · Your answer: ${r.selected<0?'Not answered':'ABCD'[r.selected]} · Correct answer: ${'ABCD'[r.answer]}</div><p class="muted" style="margin:5px 0">${safe(r.explanation)}</p></div>`).join('')}</div>`;
+    result.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  // Ask the learner to confirm the display name the first time this upgraded version opens.
+  const originalSubmit=document.getElementById('profile-form');
+  if(originalSubmit){originalSubmit.addEventListener('submit',()=>{try{localStorage.setItem(profileFlag,'yes')}catch(e){};});}
+  if(localStorage.getItem(profileFlag)!=='yes'){
+    setTimeout(()=>{editProfile();const intro=document.querySelector('#profile-modal .modal p');if(intro)intro.textContent='Please enter the name you want displayed in the header and on your study dashboard.';},80);
+  }
+  // Re-render the study page with the enhanced lesson engine if the learner is already in Study Pages.
+  if(document.getElementById('view-study')?.classList.contains('active'))openStudyPage();
+})();
+</script>
+
+<script>
+/* Exam countdown + 50-day syllabus plan. Progress is stored separately in this browser. */
+(function(){
+ const STORE='luminaread_exam_plan_v1';
+ const DEFAULT_DATE='2027-02-21';
+ let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){saved={}}
+ if(!saved.examDate) saved.examDate=DEFAULT_DATE;
+ if(!saved.completed) saved.completed={};
+ const dateInput=document.getElementById('exam-date-input');
+ if(dateInput) dateInput.value=saved.examDate;
+ window.saveExamDate=function(v){if(!v)return;saved.examDate=v;persistLocal();renderCountdown();};
+ function persistLocal(){try{localStorage.setItem(STORE,JSON.stringify(saved))}catch(e){}}
+ function renderCountdown(){
+  const target=new Date(saved.examDate+'T23:59:59');
+  const now=new Date();
+  let months=(target.getFullYear()-now.getFullYear())*12+(target.getMonth()-now.getMonth());
+  const anchor=new Date(now);anchor.setMonth(anchor.getMonth()+months);
+  if(anchor>target)months--;
+  months=Math.max(0,months);
+  const monthAnchor=new Date(now);monthAnchor.setMonth(monthAnchor.getMonth()+months);
+  let remaining=Math.max(0,target-monthAnchor);
+  const dayMs=86400000,hourMs=3600000,minuteMs=60000;
+  const days=Math.floor(remaining/dayMs);remaining%=dayMs;
+  const hours=Math.floor(remaining/hourMs);remaining%=hourMs;
+  const minutes=Math.floor(remaining/minuteMs);remaining%=minuteMs;
+  const seconds=Math.floor(remaining/1000);
+  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0');};
+  put('count-months',months);put('count-days',days);put('count-hours',hours);put('count-minutes',minutes);put('count-seconds',seconds);
+  const label=document.getElementById('exam-date-label');
+  if(label)label.textContent=(target>now?'Time remaining until ':'Countdown ended on ')+target.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+' · change the date if needed';
+ }
+ function flatten(){return COURSES.flatMap(c=>c.topics.map(t=>({course:c.id,topic:t,provisional:!!c.provisional})));}
+ const all=flatten();
+ const revision=[
+  ['MTS 101','Revise all mathematics topics; redo worked examples without notes.'],
+  ['CHE 101 + CHE 103','Review chemistry concepts, calculations and practical records.'],
+  ['BIO 101 + BIO 103','Revise biology concepts, diagrams, classification and practical work.'],
+  ['PHY 101','Review mechanics, vectors, measurements and numerical problems.'],
+  ['PHY 103 + PHY 107','Review properties of matter and practical procedures.'],
+  ['GNS 101 + GNS 103','Review lecture notes, definitions, language skills and assignments.'],
+  ['Mixed practice','Attempt timed questions across all courses; record every error.'],
+  ['Weak-topic repair','Relearn the three weakest topics identified from your CBT results.'],
+  ['Mock examination 1','Complete a timed mixed mock; analyse mistakes and revise.'],
+  ['Final consolidation','Light recall, formula/definition review, practical checklists and rest.']
+ ];
+ // Spread every listed syllabus topic across the first 40 days, preserving course order.
+ const days=Array.from({length:50},(_,i)=>({day:i+1,items:[]}));
+ all.forEach((item,i)=>{const d=Math.min(39,Math.floor(i*40/all.length));days[d].items.push(item);});
+ revision.forEach((r,i)=>days[40+i].items.push({course:r[0],topic:r[1],provisional:false,revision:true}));
+ function renderPlan(){const host=document.getElementById('plan50-list');if(!host)return;host.innerHTML=days.map(d=>{const done=!!saved.completed[d.day];const items=d.items.map(x=>`<li><strong>${escText(x.course)}</strong> — ${escText(x.topic)}${x.provisional?' <em>(provisional outline)</em>':''}</li>`).join('');return `<article class="card"><div class="row-between"><h3 style="margin:0">Day ${d.day}</h3><span class="pill">${d.day<=40?'Learn':'Revision & testing'}</span></div><ul style="padding-left:19px;margin:12px 0;font-size:.83rem">${items}</ul><label class="cbt-option" style="display:flex;align-items:center"><input type="checkbox" ${done?'checked':''} onchange="togglePlanDay(${d.day},this.checked)"> Mark Day ${d.day} complete</label></article>`}).join('');renderPlanProgress();}
+ function renderPlanProgress(){const n=Object.values(saved.completed).filter(Boolean).length;const pct=Math.round(n/50*100);const a=document.getElementById('plan-progress-label'),b=document.getElementById('plan-percent'),c=document.getElementById('plan-progress-bar');if(a)a.textContent=n+' / 50 days complete';if(b)b.textContent=pct+'%';if(c)c.style.width=pct+'%';}
+ window.togglePlanDay=function(day,checked){saved.completed[day]=checked;persistLocal();renderPlanProgress();};
+ function escText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ renderCountdown();setInterval(renderCountdown,1000);renderPlan();
+})();
+</script>
+
+
+<script>
+(function(){
+ const quotes=[
+  ["Small, consistent study sessions build lasting understanding.","BomiScholar study principle"],
+  ["Learn the concept. Explain it clearly. Then test what you remember.","BomiScholar study principle"],
+  ["A good clinician begins as a careful student of the fundamentals.","BomiScholar study principle"],
+  ["Curiosity turns facts into understanding; practice turns understanding into skill.","BomiScholar study principle"],
+  ["Do not measure a study day only by its hours, but by what you can now explain.","BomiScholar study principle"],
+  ["Build your knowledge one topic, one question and one review at a time.","BomiScholar study principle"],
+  ["Strong foundations make complex ideas easier to understand.","BomiScholar study principle"]
+ ];
+ const menu=[
+  ["dashboard","▦","Academic overview","Your progress, course status and next study task."],
+  ["timetable","◷","Timetables","Your lecture schedule and evening preparation plan."],
+  ["plan50","◫","50-day study plan","Track syllabus coverage, revision and practice."],
+  ["courses","▤","Course outline","Browse your first-semester courses and topics."],
+  ["study","✎","Study pages","Open a topic, read, and record your progress."],
+  ["scores","✓","Score bank","Save CBT results and monitor your performance."],
+  ["ask","✦","Ask BomiScholar","Ask questions and get answers from your own materials."],
+  ["strategy","✧","Study framework","Use a balanced approach to learning and revision."]
+ ];
+ function addHome(){
+  const main=document.querySelector(".main");
+  const old=document.getElementById("view-home");if(old)old.remove();
+  const home=document.createElement("section");
+  home.className="view active";home.id="view-home";
+  home.innerHTML=`
+   <div class="welcome">
+    <div class="eyebrow">BomiScholar · Your medical-school study companion</div>
+    <h1 id="home-greeting">Welcome to BomiScholar.</h1>
+    <p>A focused academic workspace designed to help you organise your first-year studies, understand your lecture topics, prepare ahead of classes, practise with purpose and monitor your progress towards strong academic performance.</p>
+    <div id="home-onboard" class="onboard" hidden>
+     <h2 style="margin:0 0 5px;color:var(--ink)">Let’s personalise your workspace</h2>
+     <p class="small muted" style="margin:0 0 15px">What name should BomiScholar use when welcoming you and organising your study space?</p>
+     <form id="home-name-form" class="onboard-row">
+      <div><label for="home-name-input">Your name</label><input class="field" id="home-name-input" maxlength="60" autocomplete="name" placeholder="Enter your full name" required></div>
+      <button class="btn btn-primary" type="submit">Enter BomiScholar</button>
+     </form>
+    </div>
+    <div id="home-menu-area" hidden>
+     <div class="toolbar" style="margin-top:18px"><button class="btn btn-soft" onclick="lumoEditName()">Change my name</button><button class="btn btn-line" onclick="showView('dashboard')">Open overview</button></div>
+     <div class="section-head"><div><h2>Choose what you want to work on</h2><p class="muted small" style="margin:3px 0 0">Select a workspace below. The tools are opened only when you choose them.</p></div></div>
+     <div class="home-menu" id="home-menu"></div>
+    </div>
+   </div>
+   <div class="home-intro">
+    <div class="home-panel">
+     <h2>Courses in your workspace</h2>
+     <p class="muted small" style="margin:0">Your current first-semester course collection. Use the course outline to explore topics and confirm provisional items against official course materials.</p>
+     <div class="course-chip-wrap" id="home-course-chips"></div>
+    </div>
+    <div class="home-panel">
+     <h2>What BomiScholar helps you do</h2>
+     <ul class="small muted" style="padding-left:19px;margin:8px 0 0">
+      <li>Plan study around your lecture timetable</li>
+      <li>Work through topics and mark completed reading</li>
+      <li>Prepare for assessments with regular revision</li>
+      <li>Record CBT scores and review your progress</li>
+     </ul>
+    </div>
+   </div>
+  `;
+  main.prepend(home);
+  document.getElementById("home-menu").innerHTML=menu.map(m=>`<button class="menu-tile" type="button" onclick="showView('${m[0]}')"><span class="menu-icon">${m[1]}</span><strong>${m[2]}</strong><span>${m[3]}</span></button>`).join("");
+  document.getElementById("home-course-chips").innerHTML=COURSES.map(c=>`<span class="course-chip">${c.id}</span>`).join("");
+  document.getElementById("home-name-form").addEventListener("submit",function(e){
+   e.preventDefault();const name=document.getElementById("home-name-input").value.trim();if(!name)return;
+   data.profile={name,level:data.profile.level||"100 Level"};localStorage.setItem("lumo_intro_seen_v1","yes");persist();lumoHomeRefresh();showView("home");
+  });
+  // Add a return-to-menu control and a quote to every functional page.
+  document.querySelectorAll(".main>.view:not(#view-home)").forEach((v,i)=>{
+   const head=v.firstElementChild;
+   const back=document.createElement("div");back.className="page-back";
+   back.innerHTML='<button class="btn btn-line" type="button" onclick="showView(&quot;home&quot;)">← Back to BomiScholar menu</button>';
+   v.insertBefore(back,head);
+   const q=quotes[i%quotes.length];
+   const quote=document.createElement("div");quote.className="quote-banner";
+   quote.innerHTML=`${q[0]}<small>${q[1]}</small>`;
+   v.insertBefore(quote,head?head.nextSibling:null);
+  });
+  lumoHomeRefresh();
+ }
+ window.lumoHomeRefresh=function(){
+  const name=(data.profile&&data.profile.name||"").trim();
+  const greeting=document.getElementById("home-greeting");
+  if(greeting)greeting.textContent=name?`Welcome, ${name}.`:"Welcome to BomiScholar.";
+  const onboarding=document.getElementById("home-onboard"),menuArea=document.getElementById("home-menu-area");
+  const introDone=localStorage.getItem("lumo_intro_seen_v1")==="yes";
+  if(onboarding){onboarding.hidden=!!(name&&introDone);const field=document.getElementById("home-name-input");if(field&&!field.value&&name)field.value=name;}
+  if(menuArea)menuArea.hidden=!(name&&introDone);
+  if(name){document.getElementById("header-name").textContent=name;document.getElementById("welcome-name").textContent=name;document.getElementById("avatar").textContent=name.charAt(0).toUpperCase();}
+ };
+ window.lumoEditName=function(){
+  const current=(data.profile&&data.profile.name)||"";
+  const next=prompt("What name should BomiScholar display?",current);
+  if(next===null)return;
+  if(!next.trim()){alert("Please enter a name.");return;}
+  data.profile={name:next.trim(),level:data.profile.level||"100 Level"};persist();lumoHomeRefresh();
+ };
+ const oldShowView=window.showView;
+ window.showView=function(id){
+  if(id!=="home"&&!data.profile.name){alert("Enter your name first to personalise BomiScholar.");id="home";}
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+id));
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
+  if(id==="study")populateTopicSelect();
+  if(id==="home")lumoHomeRefresh();
+  window.scrollTo({top:0,behavior:"smooth"});
+ };
+ // Keep the theme control in the header, but remove the crowded top-level function controls.
+ document.addEventListener("DOMContentLoaded",()=>{});
+ const start=()=>{
+  addHome();
+  const profile=document.querySelector(".header-inner .profile");
+  const edit=profile&&profile.querySelector("button[onclick='editProfile()']");
+  if(edit)edit.remove();
+  const level=document.getElementById("header-level");if(level)level.textContent="Medical studies · 100 Level";
+  document.querySelectorAll(".main>.view:not(#view-home)").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-home").classList.add("active");
+  const modal=document.getElementById("profile-modal");if(modal)modal.classList.remove("show");
+  lumoHomeRefresh();
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+
+<form name="signup" data-netlify="true" hidden><input name="name"><input name="email"><input name="phone"><input name="level"></form><form name="feedback" data-netlify="true" hidden><input name="name"><input name="email"><input name="rating"><textarea name="message"></textarea></form>
+<div class="modal-backdrop" id="join-modal"><form class="modal" id="join-form"><h2>Join BomiScholar</h2><p class="muted small">Sign in with your email and phone number so we can keep you updated.</p><div class="form-row"><label>Full name</label><input class="field" id="j-name" required maxlength="60"></div><div class="form-row"><label>Email</label><input class="field" id="j-email" type="email" required></div><div class="form-row"><label>Phone number</label><input class="field" id="j-phone" type="tel" required placeholder="+234 ..."></div><div class="row-between"><button type="button" class="btn btn-line" id="j-close">Not now</button><button class="btn btn-primary">Sign in</button></div><p class="small muted" style="text-align:center;margin:12px 0 0"><a href="#" id="j-out" style="color:var(--clay-ink)" hidden>Sign out</a></p></form></div>
+<div class="modal-backdrop" id="fb-modal"><form class="modal" id="fb-form"><h2>How is BomiScholar?</h2><p class="muted small">Tap a star and tell us what to improve.</p><div class="stars" id="stars"></div><div class="form-row"><textarea class="field" id="fb-msg" rows="4" placeholder="Your feedback..." required></textarea></div><div class="row-between"><button type="button" class="btn btn-line" id="fb-close">Cancel</button><button class="btn btn-primary">Send feedback</button></div></form></div><script>(function(){
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,AI_URL='';
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
+window.confetti=function(){if(RM)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';c.width=innerWidth;c.height=innerHeight;document.body.append(c);const x=c.getContext('2d'),cl=['#C4623F','#E0A458','#5E7F5A','#F0C9B0','#2B2723'];const p=Array.from({length:90},()=>({x:c.width/2,y:c.height*.4,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,s:5+Math.random()*5,r:Math.random()*6,c:cl[Math.random()*5|0]}));let f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});++f<110?requestAnimationFrame(t):c.remove()})()};
+const _tr=window.toggleRead;window.toggleRead=function(c,t){const k=topicKey(c,t),was=data.read[k]&&data.read[k].read;_tr(c,t);if(!was&&data.read[k]&&data.read[k].read){confetti();toast('Topic complete! 🎉')}};
+new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType==1&&(n.matches('.cbt-result')||n.querySelector('.cbt-result'))){const p=+((n.textContent.match(/(\d+)\s*%/)||[])[1]);if(p>=70)confetti()}}))).observe(document.body,{childList:true,subtree:true});
+const _sv=window.showView;window.showView=function(id){_sv(id);scrollTo({top:0});if(id=='ask')askInit();if(RM)return;setTimeout(()=>document.querySelectorAll('.view.active .stat-value').forEach(e=>{const m=e.textContent.trim().match(/^(\d+)(%?)$/);if(!m)return;const to=+m[1],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(to*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(f)})(t0)}),30)};
+async function post(name,obj){try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':name,...obj})});if(!r.ok)throw 0;return true}catch(e){const q=JSON.parse(localStorage.getItem('lumo_q')||'[]');q.push([name,obj]);localStorage.setItem('lumo_q',JSON.stringify(q));return false}}
+async function flush(){const q=JSON.parse(localStorage.getItem('lumo_q')||'[]');if(!q.length||!navigator.onLine)return;localStorage.removeItem('lumo_q');for(const[n,o]of q)await post(n,o)}
+addEventListener('online',flush);flush();
+const acct=()=>JSON.parse(localStorage.getItem('lumo_acct')||'null');
+function hb(){let b=$('#join-btn');if(!b){b=document.createElement('button');b.id='join-btn';b.className='btn btn-soft';b.onclick=openJoin;$('.profile').prepend(b)}b.textContent=acct()?'✓ Signed in':'Sign in'}
+function openJoin(){const a=acct()||{};$('#j-name').value=a.name||data.profile.name||'';$('#j-email').value=a.email||'';$('#j-phone').value=a.phone||'';$('#j-out').hidden=!a.email;$('#join-modal').classList.add('show')}
+$('#j-close').onclick=()=>$('#join-modal').classList.remove('show');
+$('#j-out').onclick=e=>{e.preventDefault();localStorage.removeItem('lumo_acct');$('#join-modal').classList.remove('show');hb();toast('Signed out')};
+$('#join-form').onsubmit=async e=>{e.preventDefault();const o={name:$('#j-name').value.trim(),email:$('#j-email').value.trim(),phone:$('#j-phone').value.trim()};localStorage.setItem('lumo_acct',JSON.stringify(o));$('#join-modal').classList.remove('show');hb();confetti();toast('Welcome to BomiScholar, '+o.name.split(' ')[0]+'! 🎉');post('signup',{...o,level:data.profile.level||''})};
+let rate=0;const st=$('#stars');for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='⭐';b.onclick=()=>{rate=i;[...st.children].forEach((x,j)=>x.classList.toggle('on',j<i))};st.append(b)}
+window.openFb=()=>$('#fb-modal').classList.add('show');$('#fb-close').onclick=()=>$('#fb-modal').classList.remove('show');
+$('#fb-form').onsubmit=e=>{e.preventDefault();if(!rate){toast('Tap a star first ⭐');return}const a=acct()||{};post('feedback',{name:a.name||data.profile.name||'',email:a.email||'',rating:rate,message:$('#fb-msg').value});$('#fb-modal').classList.remove('show');$('#fb-msg').value='';toast('Thank you for your feedback! 💛')};
+const STOP=new Set('the and for with about explain define tell give mean meaning please can you what how why does did are which when that this from'.split(' '));
+const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|es|s)$/,''));
+let IDX=null,SRC=[];
+function build(){IDX=[];COURSES.forEach(c=>c.topics.forEach(t=>{(window.lumoFacts(c.id,t)||[]).forEach(f=>IDX.push({c:c.id,t,f,w:new Set(tok(f+' '+t))}))}))}
+function find(q){if(!IDX)build();const qt=tok(q),ql=q.toLowerCase();if(!qt.length)return[];return IDX.map(i=>{const o=qt.reduce((a,w)=>a+(i.w.has(w)?1:0),0);return{i,s:o?o+(ql.includes(i.t.toLowerCase())?2:0):0}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.i)}
+function say(h,me){const l=$('#chat-log'),d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.innerHTML=h;l.append(d);l.scrollTop=l.scrollHeight;return d}
+async function ask(q){say(esc(q),1);const t=say('<span class="typing"><i></i><i></i><i></i></span>');const r=find(q);await new Promise(z=>setTimeout(z,RM?0:700));let h;
+ if(AI_URL){try{const x=await(await fetch(AI_URL,{method:'POST',body:JSON.stringify({q,ctx:r.map(i=>i.f).join('\n')})})).json();h=esc(x.answer)}catch(e){}}
+ if(!h)h=r.length?'Here is what your materials say:<ul>'+r.map(i=>'<li>'+esc(i.f)+'</li>').join('')+'</ul>'+[...new Set(r.map(i=>i.c+'||'+i.t))].map(k=>{SRC.push(k.split('||'));return '<button class="pill" data-s="'+(SRC.length-1)+'">'+esc(k.replace('||',' · '))+' →</button>'}).join(''):"I couldn't find that in your course materials. Try a topic name or key term, like “set theory” or “quadratic equations”.";
+ t.innerHTML=h}
+function askInit(){if($('#chat-log').children.length)return;say("Hi! 👋 Ask me anything from your course topics and I'll pull the answer from your materials.");const all=COURSES.flatMap(c=>c.topics).sort(()=>Math.random()-.5).slice(0,4);$('#chips').innerHTML=all.map(t=>'<button class="btn btn-soft" type="button">Explain '+esc(t)+'</button>').join('')}
+$('#chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)};
+$('#chat-log').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const s=SRC[b.dataset.s];quickStudy(s[0],s[1]);showView('study')}};
+$('#chat-form').onsubmit=e=>{e.preventDefault();const i=$('#chat-input'),q=i.value.trim();if(q){i.value='';ask(q)}};
+hb();setTimeout(()=>{if(!acct()&&!localStorage.getItem('lumo_join_seen')&&data.profile.name){localStorage.setItem('lumo_join_seen','1');openJoin()}},6000);
+})()</script><script></script></body></html>

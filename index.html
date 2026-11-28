@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BomiScholar (BOMISCHOLAR) | Study Companion for 100 Level Medical Students</title>
+<meta name="description" content="BomiScholar is a study companion for 100 level medical students: timetables, a 50-day exam plan, course outlines, study pages, a score bank and an exam countdown.">
+<meta name="keywords" content="BomiScholar, BOMISCHOLAR, 100 level medical students, medical student study app, exam planner, study timetable, CBT score tracker">
+<meta name="theme-color" content="#F5F1EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BomiScholar | Study Companion for 100 Level Medical Students">
+<meta property="og:description" content="Plan your timetable, track your reading and record your scores in one calm workspace.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="logo.svg">
+<style>
+:root{--bg:#F5F1EA;--surface:#FFFDF9;--ink:#2B2723;--muted:#6B635A;--line:#E6DFD3;--accent:#C4623F;--accent-ink:#9A4426;--sand:#EFE4D6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1D1B18;--surface:#282521;--ink:#F0EBE2;--muted:#A39B8F;--line:#3A362F;--accent:#E07A57;--accent-ink:#F0A284;--sand:#322C26}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);padding-top:env(safe-area-inset-top,0);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0}
+a{color:var(--accent-ink)}a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font:500 1.45rem var(--serif);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:url("logo.svg") center/100% no-repeat}
+nav{display:flex;align-items:center;gap:22px}nav a{color:var(--ink);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--accent-ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px;border:0}
+.btn:hover{background:var(--accent-ink)}.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.line:hover{border-color:var(--accent);color:var(--accent-ink)}
+nav .btn{padding:9px 16px;color:#fff}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem)}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.board h3{font-size:1.1rem;margin-bottom:14px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-bottom:18px}
+.count b{display:block;font:500 1.9rem var(--serif)}.count span{font-size:.78rem;color:var(--muted)}
+.bar2{height:9px;border-radius:9px;background:var(--sand);overflow:hidden;margin:6px 0 14px}.bar2 i{display:block;height:100%;width:62%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;font-size:.92rem;padding:8px 0;border-top:1px solid var(--line)}.row em{font-style:normal;color:var(--muted)}
+section{padding:60px 0}.alt{background:var(--surface);border-block:1px solid var(--line)}
+section>.wrap>h2,.about h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:40em;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px 36px}
+.grid h3{font-size:1.2rem;margin-bottom:6px}.grid p{margin:0;color:var(--muted);font-size:.98rem}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:22px;max-width:680px}
+ol.steps li{counter-increment:s;padding-left:54px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--sand);color:var(--accent-ink);display:grid;place-items:center;font:600 1rem var(--serif)}
+ol.steps b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:500}ol.steps span{color:var(--muted)}
+.about p{max-width:42em}
+details{border-top:1px solid var(--line);padding:16px 0;max-width:720px}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:500 1.12rem var(--serif)}details p{margin:10px 0 0;color:var(--muted)}
+.final{text-align:center}.final p{color:var(--muted);margin:10px auto 26px;max-width:32em}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom,0));color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.foot a{margin-left:16px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:44px}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><i aria-hidden="true"></i>BomiScholar</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn" href="app.html">Open the app</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<h1>Study medicine with a plan you can actually follow.</h1>
+<p>BomiScholar is a study companion for medical students in 100 level. Keep your timetable, reading, exam plan and test scores in one calm workspace, so you always know what to study next.</p>
+<div class="cta"><a class="btn" href="app.html">Start studying</a><a class="btn line" href="#features">See what it does</a></div>
+</div>
+<div class="board" aria-label="Preview of the BomiScholar overview">
+<h3>Your overview</h3>
+<div class="count"><div><b>42</b><span>Days</span></div><div><b>08</b><span>Hours</span></div><div><b>15</b><span>Minutes</span></div><div><b>30</b><span>Seconds</span></div></div>
+<div class="row"><span>Reading progress</span><em>62%</em></div>
+<div class="bar2" role="img" aria-label="62 percent read"><i></i></div>
+<div class="row"><span>Topics read</span><em>31 / 50</em></div>
+<div class="row"><span>Average score</span><em>74%</em></div>
+</div>
+</div>
+
+<section id="features" class="alt"><div class="wrap">
+<h2>Everything for your 100 level first semester, in one place</h2>
+<p class="lead">Each tool does one job, and they work together to keep your preparation on track.</p>
+<div class="grid">
+<div><h3>Lecture and reading timetables</h3><p>See your weekly lectures and a matching evening reading plan, with clashes flagged for you.</p></div>
+<div><h3>50-day exam plan</h3><p>Forty days to cover the syllabus, then ten days of revision, practice and mock tests. Tick each day when it is done.</p></div>
+<div><h3>Course outline and study pages</h3><p>Open any topic, read it, and mark it as read only when you have finished.</p></div>
+<div><h3>Score Bank</h3><p>Record your CBT scores and other assessments. Percentages and your average are worked out for you, and you can export a backup.</p></div>
+<div><h3>Exam countdown</h3><p>Watch the months, days, hours and minutes to your exams, and change the date whenever your school does.</p></div>
+<div><h3>Ask BomiScholar</h3><p>Ask a question about a topic and get answers drawn only from the course materials inside the app.</p></div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="lead">You can be set up in a couple of minutes.</p>
+<ol class="steps">
+<li><b>Enter your name</b><span>Your workspace is set up for you. No sign-up is needed to start.</span></li>
+<li><b>Check your timetable</b><span>Review your lectures and the evening reading plan.</span></li>
+<li><b>Read topic by topic</b><span>Open a topic from your course outline and mark it as read when you are done.</span></li>
+<li><b>Record your scores</b><span>Add each CBT or test result to the Score Bank to see where you are strong and where to revise.</span></li>
+<li><b>Follow the 50-day plan</b><span>Tick off each day and watch your progress grow.</span></li>
+</ol>
+</div></section>
+
+<section id="about" class="alt about"><div class="wrap">
+<h2>About BomiScholar</h2>
+<p>Medical school moves fast, and it is easy to lose track of what you have read, what is coming up and how your scores are changing. BomiScholar was built to fix that for medical students in 100 level.</p>
+<p>It focuses on understanding first: read for meaning, then test what you remember, and use your own results to decide what to revise. Your progress is saved on your own device, so it opens quickly and your records stay with you.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>Who is BomiScholar for?</summary><p>It is made for medical students in 100 level, starting with first-semester courses.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Enter your name and start. Your progress is saved on the device and browser you use.</p></details>
+<details><summary>Will my progress be lost if I clear my browser data?</summary><p>It can be. Use the export backup option in the Score Bank to keep a copy of your results.</p></details>
+<details><summary>Does it work on a phone?</summary><p>Yes. The site adjusts to phones, tablets and computers, and has a dark mode for night reading.</p></details>
+<details><summary>Are all topics final?</summary><p>Some practical-course and general-studies topics are provisional until the official course outlines are added. The app says so where it applies.</p></details>
+<details><summary>How do I send feedback?</summary><p>Open the app and use the Feedback button in the menu.</p></details>
+</div></section>
+
+<section id="contact" class="alt about"><div class="wrap">
+<h2>Contact us</h2>
+<p>Have a question, a suggestion or a problem? Get in touch.</p>
+<p><a href="mailto:solomonoluwamuyiwa2010@gmail.com">solomonoluwamuyiwa2010@gmail.com</a><br><a href="tel:09117374868">09117374868</a></p>
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2>Ready to plan your semester?</h2>
+<p>Open the app and set up your workspace.</p>
+<a class="btn" href="app.html">Open BomiScholar</a>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<span>&copy; 2026 BomiScholar. All rights reserved.</span>
+<span><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="app.html">Open the app</a></span>
+</div></footer>
+</body>
+</html>
